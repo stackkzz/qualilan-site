@@ -388,24 +388,6 @@ export default function Home() {
                     aria-hidden
                     className="absolute inset-0 bg-gradient-to-t from-[#1A2056] via-transparent to-transparent"
                   />
-                  {/* LEDs piscando por cima da foto do data center */}
-                  {p.visual === "rack" && (
-                    <span aria-hidden className="absolute inset-0">
-                      {LEDS.map(([x, y, c], i) => (
-                        <span
-                          key={i}
-                          className="led absolute size-1.5 rounded-full"
-                          style={{
-                            left: `${x}%`,
-                            top: `${y}%`,
-                            background: c,
-                            boxShadow: `0 0 8px 2px ${c}`,
-                            animationDelay: `${(i * 0.37) % 2.4}s`,
-                          }}
-                        />
-                      ))}
-                    </span>
-                  )}
                 </div>
                 <div className="flex flex-1 flex-col p-8">
                   <Image
@@ -520,24 +502,6 @@ export default function Home() {
     </main>
   );
 }
-
-// LEDs de status sobre a foto do data center: posição (% da área) e cor.
-const LEDS: [number, number, string][] = [
-  [4, 30, "#4ade80"],
-  [8, 52, "#fbbf24"],
-  [17, 38, "#4ade80"],
-  [19, 70, "#60a5fa"],
-  [26, 46, "#4ade80"],
-  [31, 62, "#fbbf24"],
-  [35, 40, "#60a5fa"],
-  [66, 44, "#4ade80"],
-  [71, 58, "#60a5fa"],
-  [76, 36, "#4ade80"],
-  [84, 66, "#fbbf24"],
-  [88, 42, "#4ade80"],
-  [93, 56, "#60a5fa"],
-  [96, 74, "#4ade80"],
-];
 
 // Só categorias com produto; o título usa a contagem real do catálogo (arredondada para baixo).
 async function CategoriesSection() {

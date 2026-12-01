@@ -469,16 +469,6 @@ input[type="search"]::-webkit-search-cancel-button {
   color: rgb(0 0 26 / 0.5);
 }
 
-/* LEDs sobre a foto do data center (projetos da Home): piscam em tempos diferentes. Parados, ficam acesos. */
-@media (prefers-reduced-motion: no-preference) {
-  .led {
-    animation: led 1.8s steps(1, end) infinite;
-  }
-}
-@keyframes led {
-  50% { opacity: 0.25; }
-}
-
 /* Com a lista de orçamento aberta, o botão flutuante some para não cobrir a gaveta. */
 body:has(dialog[open]) .quote-float {
   display: none;
