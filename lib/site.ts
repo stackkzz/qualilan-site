@@ -126,6 +126,9 @@ export const customProjects = [
     title: "Solução óptica inovadora",
     text: "Redes 100% ópticas para ambientes corporativos, à prova de futuro, com menos plástico e menor consumo de energia.",
     visual: "fiber",
+    // Imagem gerada com IA (Canva), cortada para tirar textos inventados; trocar por foto real quando houver.
+    image: "/projetos/fibra-optica.jpg",
+    imageAlt: "Cabos de fibra óptica conectados a um distribuidor, com as pontas iluminadas",
     features: ["Rede óptica passiva (GPON)", "Até 20 km sem equipamentos ativos", "Até 70% menos cabos"],
     href: "/blog/laserway-para-redes-a-prova-de-futuro",
     hrefLabel: "Entenda a Laserway",

@@ -1,10 +1,12 @@
 import Image from "next/image";
-import { WhatsAppIcon, whatsappButtonDarkClass } from "@/components/whatsapp-icon";
+import {
+  WhatsAppIcon,
+  whatsappButtonDarkClass,
+} from "@/components/whatsapp-icon";
 import Link from "next/link";
 import { BlogTeaser } from "@/components/blog-teaser";
 import { getProducts, listedCategories } from "@/lib/catalog";
 import { FiberLines } from "@/components/fiber-lines";
-import { RackVisual } from "@/components/rack-visual";
 import { IconTile } from "@/components/icon-tile";
 import { NetworkMap } from "@/components/network-map";
 import { QuoteSteps } from "@/components/quote-steps";
@@ -25,9 +27,18 @@ import {
 import cityNight from "@/public/ref/city-night.jpg";
 
 const quoteMessage = "Olá, Qualilan! Gostaria de um orçamento.";
-const specialistMessage = "Olá, Qualilan! Gostaria de falar com um especialista sobre um projeto.";
+const specialistMessage =
+  "Olá, Qualilan! Gostaria de falar com um especialista sobre um projeto.";
 
-function SectionHeading({ title, text, light }: { title: string; text?: string; light?: boolean }) {
+function SectionHeading({
+  title,
+  text,
+  light,
+}: {
+  title: string;
+  text?: string;
+  light?: boolean;
+}) {
   return (
     <div className="reveal-title max-w-2xl">
       <h2
@@ -36,18 +47,25 @@ function SectionHeading({ title, text, light }: { title: string; text?: string; 
         {title}
       </h2>
       {text && (
-        <p className={`mt-4 text-[17px] leading-relaxed ${light ? "text-white/70" : "text-marinho/65"}`}>{text}</p>
+        <p
+          className={`mt-4 text-[17px] leading-relaxed ${light ? "text-white/70" : "text-marinho/65"}`}
+        >
+          {text}
+        </p>
       )}
     </div>
   );
 }
 
-function WhatsAppButton({ message, children }: { message: string; children: React.ReactNode }) {
+function WhatsAppButton({
+  message,
+  children,
+}: {
+  message: string;
+  children: React.ReactNode;
+}) {
   return (
-    <a
-      href={whatsappLink(message)}
-      className={whatsappButtonDarkClass}
-    >
+    <a href={whatsappLink(message)} className={whatsappButtonDarkClass}>
       <WhatsAppIcon />
       {children}
     </a>
@@ -59,20 +77,43 @@ export default function Home() {
     <main className="overflow-x-clip">
       {/* Hero: foto de cidade com trilhas de luz e a camada azul pedida no manual da marca. */}
       <section className="relative overflow-hidden bg-profundo text-white">
-        <div aria-hidden className="parallax absolute inset-x-0 -top-[15%] h-[130%]">
-          <Image src={cityNight} alt="" fill preload placeholder="blur" sizes="100vw" className="hero-photo object-cover object-right" />
+        <div
+          aria-hidden
+          className="parallax absolute inset-x-0 -top-[15%] h-[130%]"
+        >
+          <Image
+            src={cityNight}
+            alt=""
+            fill
+            preload
+            placeholder="blur"
+            sizes="100vw"
+            className="hero-photo object-cover object-right"
+          />
         </div>
-        <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-profundo via-profundo/90 to-profundo/45" />
+        <div
+          aria-hidden
+          className="absolute inset-0 bg-gradient-to-r from-profundo via-profundo/90 to-profundo/45"
+        />
         <div className="relative mx-auto max-w-6xl px-5 pb-20 pt-16 md:pb-28 md:pt-24">
           <h1 className="hero-title max-w-2xl text-[2.5rem] font-bold leading-[1.05] tracking-[-0.03em] md:text-[4rem]">
             Infraestrutura inteligente para a sua empresa.
           </h1>
-          <p style={{ "--i": 1 } as React.CSSProperties} className="hero-in mt-6 max-w-xl text-lg leading-relaxed text-white/75">
-            Infraestrutura de rede, segurança eletrônica e conectividade das marcas líderes, para empresas de todos
-            os portes.
+          <p
+            style={{ "--i": 1 } as React.CSSProperties}
+            className="hero-in mt-6 max-w-xl text-lg leading-relaxed text-white/75"
+          >
+            Infraestrutura de rede, segurança eletrônica e conectividade das
+            marcas líderes, para empresas de todos os portes.
           </p>
 
-          <form id="hero-search" action="/catalogo" role="search" style={{ "--i": 2 } as React.CSSProperties} className="hero-in mt-10 max-w-xl">
+          <form
+            id="hero-search"
+            action="/catalogo"
+            role="search"
+            style={{ "--i": 2 } as React.CSSProperties}
+            className="hero-in mt-10 max-w-xl"
+          >
             <label htmlFor="q" className="sr-only">
               Buscar no catálogo
             </label>
@@ -98,7 +139,10 @@ export default function Home() {
           </form>
 
           {/* Mais procurados em pílulas: área de toque confortável no celular */}
-          <div style={{ "--i": 3 } as React.CSSProperties} className="hero-in mt-5 flex flex-wrap items-center gap-2 text-sm text-white/60">
+          <div
+            style={{ "--i": 3 } as React.CSSProperties}
+            className="hero-in mt-5 flex flex-wrap items-center gap-2 text-sm text-white/60"
+          >
             <span className="mr-1">Mais procurados:</span>
             {categories.slice(0, 5).map((c) => (
               <Link
@@ -118,16 +162,32 @@ export default function Home() {
       {/* Parceiros */}
       <section aria-labelledby="parceiros" className="bg-white pb-20 pt-6">
         <div className="mx-auto max-w-6xl px-5">
-          <h2 id="parceiros" className="text-center text-[15px] font-medium text-marinho/60">
+          <h2
+            id="parceiros"
+            className="text-center text-[15px] font-medium text-marinho/60"
+          >
             Parceira comercial de grandes marcas nacionais e internacionais
           </h2>
-          <div id="marcas" className="marquee mt-10 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
+          <div
+            id="marcas"
+            className="marquee mt-10 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]"
+          >
             <ul className="marquee-track flex w-max items-center gap-x-16 gap-y-8">
               {[...partners, ...partners].map((p, i) => {
                 const copy = i >= partners.length;
                 return (
-                  <li key={i} aria-hidden={copy || undefined} className={copy ? "marquee-copy shrink-0" : "shrink-0"}>
-                    <Image src={p.logo} alt={copy ? "" : p.name} width={Math.round((p.w * 40) / p.h)} height={40} className="h-10 w-32 object-contain" />
+                  <li
+                    key={i}
+                    aria-hidden={copy || undefined}
+                    className={copy ? "marquee-copy shrink-0" : "shrink-0"}
+                  >
+                    <Image
+                      src={p.logo}
+                      alt={copy ? "" : p.name}
+                      width={Math.round((p.w * 40) / p.h)}
+                      height={40}
+                      className="h-10 w-32 object-contain"
+                    />
                   </li>
                 );
               })}
@@ -141,8 +201,14 @@ export default function Home() {
 
       {/* Diferenciais: um "backbone" de fibra liga cinco nós redondos (o símbolo da marca é redondo),
           com um pulso de luz correndo por ele. No celular o trilho fica na vertical. */}
-      <section id="segmentos" className="relative isolate overflow-hidden bg-profundo py-24 text-white md:py-32">
-        <div aria-hidden className="tech-grid absolute inset-0 -z-10 opacity-60" />
+      <section
+        id="segmentos"
+        className="relative isolate overflow-hidden bg-profundo py-24 text-white md:py-32"
+      >
+        <div
+          aria-hidden
+          className="tech-grid absolute inset-0 -z-10 opacity-60"
+        />
         <div className="mx-auto max-w-6xl px-5">
           <div className="flex flex-col gap-10 md:flex-row md:items-end md:justify-between">
             <SectionHeading
@@ -151,29 +217,49 @@ export default function Home() {
               text="Universidades, hospitais, indústrias e data centers que não podem parar escolhem quem entrega, orienta e responde."
             />
             <div className="relative grid size-40 shrink-0 place-items-center self-start rounded-full border-2 border-laranja/70 md:self-auto">
-              <span aria-hidden className="absolute inset-2 rounded-full border border-white/10" />
+              <span
+                aria-hidden
+                className="absolute inset-2 rounded-full border border-white/10"
+              />
               <span className="text-center leading-none">
-                <span className="block text-6xl font-bold tracking-tight">25</span>
-                <span className="mt-1 block text-sm font-medium text-white/70">anos de mercado</span>
+                <span className="block text-6xl font-bold tracking-tight">
+                  25
+                </span>
+                <span className="mt-1 block text-sm font-medium text-white/70">
+                  anos de mercado
+                </span>
               </span>
             </div>
           </div>
 
           <div className="relative mt-16">
-            <div aria-hidden className="backbone absolute bottom-8 left-8 top-8 w-px bg-gradient-to-b from-royal via-[#8EA2FF] to-laranja lg:bottom-auto lg:left-[10%] lg:right-[10%] lg:top-8 lg:h-px lg:w-auto lg:bg-gradient-to-r">
+            <div
+              aria-hidden
+              className="backbone absolute bottom-8 left-8 top-8 w-px bg-gradient-to-b from-royal via-[#8EA2FF] to-laranja lg:bottom-auto lg:left-[10%] lg:right-[10%] lg:top-8 lg:h-px lg:w-auto lg:bg-gradient-to-r"
+            >
               <span className="backbone-pulse" />
             </div>
             <ul className="relative grid gap-10 lg:grid-cols-5 lg:gap-6">
               {differentials.map((d) => (
-                <li key={d.title} className="group flex gap-5 lg:flex-col lg:items-center lg:text-center">
+                <li
+                  key={d.title}
+                  className="group flex gap-5 lg:flex-col lg:items-center lg:text-center"
+                >
                   <span className="grid size-16 shrink-0 place-items-center rounded-full bg-[#1A2056] text-amarelo ring-1 ring-white/15 transition-colors duration-300 group-hover:bg-laranja group-hover:text-profundo">
-                    <span aria-hidden className="icon icon-hover-fill text-[1.75rem]!">
+                    <span
+                      aria-hidden
+                      className="icon icon-hover-fill text-[1.75rem]!"
+                    >
                       {d.icon}
                     </span>
                   </span>
                   <div>
-                    <h3 className="font-semibold leading-snug lg:mt-2">{d.title}</h3>
-                    <p className="mt-2 text-[15px] leading-relaxed text-white/65">{d.text}</p>
+                    <h3 className="font-semibold leading-snug lg:mt-2">
+                      {d.title}
+                    </h3>
+                    <p className="mt-2 text-[15px] leading-relaxed text-white/65">
+                      {d.text}
+                    </p>
                   </div>
                 </li>
               ))}
@@ -193,11 +279,19 @@ export default function Home() {
               />
               <dl className="reveal mt-10 space-y-6">
                 {[
-                  { k: "Logística própria", v: "com parcerias estratégicas, para mais agilidade e segurança no seu projeto" },
-                  { k: "Todo o Brasil", v: "entregas nacionais a partir das unidades de SP e MG" },
+                  {
+                    k: "Logística própria",
+                    v: "com parcerias estratégicas, para mais agilidade e segurança no seu projeto",
+                  },
+                  {
+                    k: "Todo o Brasil",
+                    v: "entregas nacionais a partir das unidades de SP e MG",
+                  },
                 ].map((s) => (
                   <div key={s.k} className="border-l-2 border-laranja pl-5">
-                    <dt className="text-xl font-bold tracking-tight text-profundo">{s.k}</dt>
+                    <dt className="text-xl font-bold tracking-tight text-profundo">
+                      {s.k}
+                    </dt>
                     <dd className="mt-1 text-[15px] text-marinho/65">{s.v}</dd>
                   </div>
                 ))}
@@ -218,7 +312,9 @@ export default function Home() {
                   <div className="flex items-center justify-between">
                     <IconTile icon="location_on" size="sm" />
                     {u.note && (
-                      <span className="rounded-full bg-laranja px-2.5 py-0.5 text-xs font-semibold text-profundo">{u.note}</span>
+                      <span className="rounded-full bg-laranja px-2.5 py-0.5 text-xs font-semibold text-profundo">
+                        {u.note}
+                      </span>
                     )}
                   </div>
                   <p className="mt-5 text-lg font-semibold">{u.city}</p>
@@ -227,11 +323,16 @@ export default function Home() {
                     <br />
                     {addressLines(u.address)[1]}
                     {addressLines(u.address)[2] && (
-                      <span className="block whitespace-nowrap">CEP {addressLines(u.address)[2]}</span>
+                      <span className="block whitespace-nowrap">
+                        CEP {addressLines(u.address)[2]}
+                      </span>
                     )}
                   </address>
                   <div className="mt-5 space-y-2 border-t border-profundo/10 pt-4">
-                    <a href={telHref(u.phone)} className="flex items-center gap-2 font-semibold hover:underline">
+                    <a
+                      href={telHref(u.phone)}
+                      className="flex items-center gap-2 font-semibold hover:underline"
+                    >
                       <span className="icon text-lg! text-royal">call</span>
                       {u.phone}
                     </a>
@@ -253,8 +354,14 @@ export default function Home() {
       </section>
 
       {/* Projetos customizados */}
-      <section id="projetos" className="relative isolate overflow-hidden bg-profundo py-24 text-white md:py-32">
-        <div aria-hidden className="tech-grid absolute inset-0 -z-10 opacity-60" />
+      <section
+        id="projetos"
+        className="relative isolate overflow-hidden bg-profundo py-24 text-white md:py-32"
+      >
+        <div
+          aria-hidden
+          className="tech-grid absolute inset-0 -z-10 opacity-60"
+        />
         <div className="mx-auto max-w-6xl px-5">
           <SectionHeading
             light
@@ -263,53 +370,72 @@ export default function Home() {
           />
           <ul className="reveal mt-12 grid gap-6 md:grid-cols-2">
             {customProjects.map((p) => (
-              <li key={p.partner} className="group flex flex-col overflow-hidden rounded-3xl bg-[#1A2056] ring-1 ring-white/10 transition-shadow hover:ring-white/25">
+              <li
+                key={p.partner}
+                className="group flex flex-col overflow-hidden rounded-3xl bg-[#1A2056] ring-1 ring-white/10 transition-shadow hover:ring-white/25"
+              >
                 {/* Visual próprio de cada parceiro: fibras para a rede óptica, racks para o data center */}
                 <div className="relative isolate h-56 overflow-hidden border-b border-white/10 bg-marinho/40 md:h-64">
-                  {"image" in p ? (
-                    <>
-                      <Image
-                        src={p.image}
-                        alt={p.imageAlt}
-                        fill
-                        sizes="(min-width: 768px) 560px, 100vw"
-                        className="object-cover transition-transform duration-[1.5s] group-hover:scale-105"
-                      />
-                      <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#1A2056] via-transparent to-transparent" />
-                      {/* LEDs piscando por cima da foto do data center */}
-                      {p.visual === "rack" && (
-                        <span aria-hidden className="absolute inset-0">
-                          {LEDS.map(([x, y, c], i) => (
-                            <span
-                              key={i}
-                              className="led absolute size-1.5 rounded-full"
-                              style={{ left: `${x}%`, top: `${y}%`, background: c, boxShadow: `0 0 8px 2px ${c}`, animationDelay: `${(i * 0.37) % 2.4}s` }}
-                            />
-                          ))}
-                        </span>
-                      )}
-                    </>
-                  ) : (
-                    <>
-                      <div aria-hidden className="tech-grid absolute inset-0 -z-10" />
-                      {p.visual === "fiber" ? <FiberLines masked={false} /> : <RackVisual />}
-                    </>
+                  <Image
+                    src={p.image}
+                    alt={p.imageAlt}
+                    fill
+                    sizes="(min-width: 768px) 560px, 100vw"
+                    className="object-cover transition-transform duration-[1.5s] group-hover:scale-105"
+                  />
+                  <span
+                    aria-hidden
+                    className="absolute inset-0 bg-gradient-to-t from-[#1A2056] via-transparent to-transparent"
+                  />
+                  {/* LEDs piscando por cima da foto do data center */}
+                  {p.visual === "rack" && (
+                    <span aria-hidden className="absolute inset-0">
+                      {LEDS.map(([x, y, c], i) => (
+                        <span
+                          key={i}
+                          className="led absolute size-1.5 rounded-full"
+                          style={{
+                            left: `${x}%`,
+                            top: `${y}%`,
+                            background: c,
+                            boxShadow: `0 0 8px 2px ${c}`,
+                            animationDelay: `${(i * 0.37) % 2.4}s`,
+                          }}
+                        />
+                      ))}
+                    </span>
                   )}
                 </div>
                 <div className="flex flex-1 flex-col p-8">
-                  <Image src={p.logo} alt={p.partner} width={140} height={32} className="h-8 w-auto self-start" />
+                  <Image
+                    src={p.logo}
+                    alt={p.partner}
+                    width={140}
+                    height={32}
+                    className="h-8 w-auto self-start"
+                  />
                   <h3 className="mt-6 text-2xl font-bold">{p.title}</h3>
-                  <p className="mt-2 max-w-md leading-relaxed text-white/70">{p.text}</p>
+                  <p className="mt-2 max-w-md leading-relaxed text-white/70">
+                    {p.text}
+                  </p>
                   <ul className="mt-6 flex-1 space-y-2.5">
                     {p.features.map((f) => (
-                      <li key={f} className="flex items-center gap-2.5 text-[15px] text-white/85">
-                        <span className="icon text-xl! text-laranja">check</span>
+                      <li
+                        key={f}
+                        className="flex items-center gap-2.5 text-[15px] text-white/85"
+                      >
+                        <span className="icon text-xl! text-laranja">
+                          check
+                        </span>
                         {f}
                       </li>
                     ))}
                   </ul>
                   {"href" in p && (
-                    <Link href={p.href} className="mt-8 inline-flex items-center gap-1 self-start font-semibold text-amarelo hover:underline">
+                    <Link
+                      href={p.href}
+                      className="mt-8 inline-flex items-center gap-1 self-start font-semibold text-amarelo hover:underline"
+                    >
                       {p.hrefLabel}
                       <span className="icon text-xl!">chevron_right</span>
                     </Link>
@@ -319,7 +445,9 @@ export default function Home() {
             ))}
           </ul>
           <div className="mt-12">
-            <WhatsAppButton message={specialistMessage}>Fale com um especialista</WhatsAppButton>
+            <WhatsAppButton message={specialistMessage}>
+              Fale com um especialista
+            </WhatsAppButton>
           </div>
         </div>
       </section>
@@ -336,17 +464,25 @@ export default function Home() {
       <section className="relative isolate overflow-hidden bg-profundo py-20 text-white md:py-28">
         <div aria-hidden className="tech-grid absolute inset-0 -z-10" />
         {/* Fios mais fracos atrás do texto, inteiros em volta do símbolo */}
-        <FiberLines className="-z-10 [mask-image:linear-gradient(to_right,rgb(0_0_0/0.3),rgb(0_0_0/0.3)_40%,black_60%)]" spread masked={false} />
+        <FiberLines
+          className="-z-10 [mask-image:linear-gradient(to_right,rgb(0_0_0/0.3),rgb(0_0_0/0.3)_40%,black_60%)]"
+          spread
+          masked={false}
+        />
         <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 md:grid-cols-[1.2fr_0.8fr]">
           <div className="reveal-title max-w-xl">
             <h2 className="text-3xl font-bold tracking-[-0.02em] md:text-[2.75rem] md:leading-[1.1]">
-              Você procura soluções de alta performance, entrega rápida e suporte especializado?
+              Você procura soluções de alta performance, entrega rápida e
+              suporte especializado?
             </h2>
             <p className="mt-5 text-[17px] leading-relaxed text-white/70">
-              Nossa equipe analisa a sua necessidade e envia uma cotação personalizada.
+              Nossa equipe analisa a sua necessidade e envia uma cotação
+              personalizada.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <WhatsAppButton message={quoteMessage}>Solicitar orçamento</WhatsAppButton>
+              <WhatsAppButton message={quoteMessage}>
+                Solicitar orçamento
+              </WhatsAppButton>
               <Link
                 href="/catalogo"
                 className="inline-flex items-center gap-1 rounded-full px-5 py-3 font-semibold text-white/80 hover:text-white"
@@ -358,7 +494,10 @@ export default function Home() {
           </div>
           {/* Símbolo Q limpo (o manual proíbe brilho e sombra no logo), com anéis de sinal ao redor.
               Disco sólido atrás do símbolo: os fios passam por baixo e nunca cruzam o logo. */}
-          <div aria-hidden className="pointer-events-none relative mx-auto hidden aspect-square w-full max-w-[22rem] md:block">
+          <div
+            aria-hidden
+            className="pointer-events-none relative mx-auto hidden aspect-square w-full max-w-[22rem] md:block"
+          >
             <span className="absolute inset-6 rounded-full bg-profundo ring-1 ring-white/10" />
             {[0, 1, 2].map((i) => (
               <span
@@ -383,57 +522,78 @@ export default function Home() {
 
 // LEDs de status sobre a foto do data center: posição (% da área) e cor.
 const LEDS: [number, number, string][] = [
-  [4, 30, "#4ade80"], [8, 52, "#fbbf24"], [17, 38, "#4ade80"], [19, 70, "#60a5fa"], [26, 46, "#4ade80"],
-  [31, 62, "#fbbf24"], [35, 40, "#60a5fa"], [66, 44, "#4ade80"], [71, 58, "#60a5fa"], [76, 36, "#4ade80"],
-  [84, 66, "#fbbf24"], [88, 42, "#4ade80"], [93, 56, "#60a5fa"], [96, 74, "#4ade80"],
+  [4, 30, "#4ade80"],
+  [8, 52, "#fbbf24"],
+  [17, 38, "#4ade80"],
+  [19, 70, "#60a5fa"],
+  [26, 46, "#4ade80"],
+  [31, 62, "#fbbf24"],
+  [35, 40, "#60a5fa"],
+  [66, 44, "#4ade80"],
+  [71, 58, "#60a5fa"],
+  [76, 36, "#4ade80"],
+  [84, 66, "#fbbf24"],
+  [88, 42, "#4ade80"],
+  [93, 56, "#60a5fa"],
+  [96, 74, "#4ade80"],
 ];
 
 // Só categorias com produto; o título usa a contagem real do catálogo (arredondada para baixo).
 async function CategoriesSection() {
-  const [list, products] = await Promise.all([listedCategories(), getProducts()]);
+  const [list, products] = await Promise.all([
+    listedCategories(),
+    getProducts(),
+  ]);
   const total = Math.floor(products.length / 10) * 10;
   return (
-      <section className="border-t border-profundo/10 bg-white py-24 md:py-32">
-        <div className="mx-auto max-w-6xl px-5">
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <SectionHeading
-              title={`Mais de ${total} produtos para o seu projeto`}
-              text="Do cabo ao switch, da fibra à câmera. Monte sua lista e receba o orçamento pelo WhatsApp ou por e-mail."
-            />
-            <Link href="/catalogo" className="shrink-0 font-semibold text-royal hover:text-profundo">
-              Ver todo o catálogo
-            </Link>
-          </div>
-          <ul className="reveal mt-12 grid grid-cols-2 border-l border-t border-profundo/10 sm:grid-cols-3 lg:grid-cols-4">
-            {list.map((c) => (
-              <li key={c.slug} className="border-b border-r border-profundo/10">
-                <Link
-                  href={`/catalogo/${c.slug}`}
-                  className="group relative isolate flex h-full flex-col items-start gap-3 overflow-hidden px-4 py-5 before:absolute before:inset-0 before:-z-10 before:origin-bottom before:scale-y-0 before:bg-profundo before:transition-transform before:duration-300 hover:before:scale-y-100 focus-visible:before:scale-y-100 sm:flex-row sm:items-center sm:gap-4 sm:px-5 sm:py-6"
-                >
-                  <span className="grid size-11 shrink-0 place-items-center rounded-full bg-royal/8 text-royal transition-colors duration-300 group-hover:bg-white/10 group-hover:text-amarelo">
-                    <span className="icon icon-hover-fill">{c.icon}</span>
-                  </span>
-                  <span className="font-medium leading-snug text-profundo transition-colors duration-300 group-hover:text-white">{c.name}</span>
-                </Link>
-              </li>
-            ))}
-            {/* Fecha a grade (11 categorias + este = 12, sem buraco em 2, 3 ou 4 colunas) */}
-            <li className="border-b border-r border-profundo/10">
+    <section className="border-t border-profundo/10 bg-white py-24 md:py-32">
+      <div className="mx-auto max-w-6xl px-5">
+        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <SectionHeading
+            title={`Mais de ${total} produtos para o seu projeto`}
+            text="Do cabo ao switch, da fibra à câmera. Monte sua lista e receba o orçamento pelo WhatsApp ou por e-mail."
+          />
+          <Link
+            href="/catalogo"
+            className="shrink-0 font-semibold text-royal hover:text-profundo"
+          >
+            Ver todo o catálogo
+          </Link>
+        </div>
+        <ul className="reveal mt-12 grid grid-cols-2 border-l border-t border-profundo/10 sm:grid-cols-3 lg:grid-cols-4">
+          {list.map((c) => (
+            <li key={c.slug} className="border-b border-r border-profundo/10">
               <Link
-                href="/catalogo"
-                className="group flex h-full flex-col items-start gap-3 bg-profundo px-4 py-5 text-white transition-colors hover:bg-royal sm:flex-row sm:items-center sm:gap-4 sm:px-5 sm:py-6"
+                href={`/catalogo/${c.slug}`}
+                className="group relative isolate flex h-full flex-col items-start gap-3 overflow-hidden px-4 py-5 before:absolute before:inset-0 before:-z-10 before:origin-bottom before:scale-y-0 before:bg-profundo before:transition-transform before:duration-300 hover:before:scale-y-100 focus-visible:before:scale-y-100 sm:flex-row sm:items-center sm:gap-4 sm:px-5 sm:py-6"
               >
-                <span className="grid size-11 shrink-0 place-items-center rounded-full bg-white/10 text-amarelo">
-                  <span aria-hidden className="icon">
-                    grid_view
-                  </span>
+                <span className="grid size-11 shrink-0 place-items-center rounded-full bg-royal/8 text-royal transition-colors duration-300 group-hover:bg-white/10 group-hover:text-amarelo">
+                  <span className="icon icon-hover-fill">{c.icon}</span>
                 </span>
-                <span className="font-semibold leading-snug">Ver todo o catálogo</span>
+                <span className="font-medium leading-snug text-profundo transition-colors duration-300 group-hover:text-white">
+                  {c.name}
+                </span>
               </Link>
             </li>
-          </ul>
-        </div>
-      </section>
+          ))}
+          {/* Fecha a grade (11 categorias + este = 12, sem buraco em 2, 3 ou 4 colunas) */}
+          <li className="border-b border-r border-profundo/10">
+            <Link
+              href="/catalogo"
+              className="group flex h-full flex-col items-start gap-3 bg-profundo px-4 py-5 text-white transition-colors hover:bg-royal sm:flex-row sm:items-center sm:gap-4 sm:px-5 sm:py-6"
+            >
+              <span className="grid size-11 shrink-0 place-items-center rounded-full bg-white/10 text-amarelo">
+                <span aria-hidden className="icon">
+                  grid_view
+                </span>
+              </span>
+              <span className="font-semibold leading-snug">
+                Ver todo o catálogo
+              </span>
+            </Link>
+          </li>
+        </ul>
+      </div>
+    </section>
   );
 }
