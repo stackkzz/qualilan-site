@@ -244,12 +244,12 @@ export default function Home() {
               {differentials.map((d) => (
                 <li
                   key={d.title}
-                  className="group flex gap-5 lg:flex-col lg:items-center lg:text-center"
+                  className="flex gap-5 lg:flex-col lg:items-center lg:text-center"
                 >
-                  <span className="grid size-16 shrink-0 place-items-center rounded-full bg-[#1A2056] text-amarelo ring-1 ring-white/15 transition-colors duration-300 group-hover:bg-laranja group-hover:text-profundo">
+                  <span className="grid size-16 shrink-0 place-items-center rounded-full bg-[#1A2056] text-amarelo ring-1 ring-white/15">
                     <span
                       aria-hidden
-                      className="icon icon-hover-fill text-[1.75rem]!"
+                      className="icon text-[1.75rem]!"
                     >
                       {d.icon}
                     </span>
