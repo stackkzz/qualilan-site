@@ -381,6 +381,7 @@ export default function Home() {
                     alt={p.imageAlt}
                     fill
                     sizes="(min-width: 768px) 560px, 100vw"
+                    quality={90}
                     className="object-cover transition-transform duration-[1.5s] group-hover:scale-105"
                   />
                   <span
