@@ -126,9 +126,9 @@ export const customProjects = [
     title: "Solução óptica inovadora",
     text: "Redes 100% ópticas para ambientes corporativos, à prova de futuro, com menos plástico e menor consumo de energia.",
     visual: "fiber",
-    // Imagem gerada com IA (Canva), cortada para tirar textos inventados; trocar por foto real quando houver.
-    image: "/projetos/fibra-optica.jpg",
-    imageAlt: "Cabos de fibra óptica conectados a um distribuidor, com as pontas iluminadas",
+    // Imagem gerada com IA para ilustrar; trocar por foto real quando houver.
+    image: "/projetos/laserway-fibra.jpg",
+    imageAlt: "Feixe de fibras ópticas saindo de um cabo, com as pontas iluminadas em laranja e azul",
     features: ["Rede óptica passiva (GPON)", "Até 20 km sem equipamentos ativos", "Até 70% menos cabos"],
     href: "/blog/laserway-para-redes-a-prova-de-futuro",
     hrefLabel: "Entenda a Laserway",
@@ -140,7 +140,7 @@ export const customProjects = [
     text: "Projetos de infraestrutura para ambientes que não podem parar, desenvolvidos junto com a ITMAX.",
     visual: "rack",
     // Imagem gerada com IA para ilustrar; trocar por foto de obra real quando a Qualilan enviar.
-    image: "/projetos/data-center.jpg",
+    image: "/projetos/itmax-data-center.jpg",
     imageAlt: "Corredor de data center com racks de servidores e luzes de status acesas",
     features: ["Salas técnicas e CPDs", "Racks, energia e cabeamento no mesmo projeto", "Especificação feita com o fabricante"],
     href: whatsappLink("Olá, Qualilan! Gostaria de falar sobre um projeto de data center com a ITMAX."),
