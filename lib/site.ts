@@ -136,6 +136,9 @@ export const customProjects = [
     title: "Soluções para data center",
     text: "Projetos de infraestrutura para ambientes que não podem parar, desenvolvidos junto com a ITMAX.",
     visual: "rack",
+    // Imagem gerada com IA (Canva) para ilustrar; trocar por foto de obra real quando a Qualilan enviar.
+    image: "/projetos/data-center.jpg",
+    imageAlt: "Corredor de data center com racks de servidores e luzes de status acesas",
     features: ["Salas técnicas e CPDs", "Racks, energia e cabeamento no mesmo projeto", "Especificação feita com o fabricante"],
     href: whatsappLink("Olá, Qualilan! Gostaria de falar sobre um projeto de data center com a ITMAX."),
     hrefLabel: "Falar sobre um projeto",

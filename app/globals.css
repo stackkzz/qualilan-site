@@ -285,7 +285,7 @@ input[type="search"]::-webkit-search-cancel-button {
   to { stroke-dashoffset: -30; }
 }
 @keyframes ripple {
-  from { transform: scale(0.55); opacity: 0.9; }
+  from { transform: scale(0.88); opacity: 0.9; } /* nasce na borda do disco: nunca passa sobre o símbolo */
   to { transform: scale(1.35); opacity: 0; }
 }
 @keyframes glow {
@@ -346,6 +346,46 @@ input[type="search"]::-webkit-search-cancel-button {
 }
 
 /* Pulso de luz das fibras: um traço curto (5% do caminho) que percorre a linha. Parado = invisível. */
+/* Pulso de luz no trilho dos diferenciais: desce no celular, corre para a direita no computador. */
+.backbone-pulse {
+  position: absolute;
+  left: -3px;
+  top: 0;
+  width: 7px;
+  height: 48px;
+  border-radius: 999px;
+  background: linear-gradient(to bottom, transparent, #ffcc4d, transparent);
+  opacity: 0;
+}
+@media (min-width: 64rem) {
+  .backbone-pulse {
+    top: -3px;
+    left: 0;
+    width: 64px;
+    height: 7px;
+    background: linear-gradient(to right, transparent, #ffcc4d, transparent);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .backbone-pulse {
+    opacity: 1;
+    animation: backbone-y 4.5s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  }
+  @media (min-width: 64rem) {
+    .backbone-pulse {
+      animation-name: backbone-x;
+    }
+  }
+}
+@keyframes backbone-y {
+  from { top: 0; }
+  to { top: calc(100% - 48px); }
+}
+@keyframes backbone-x {
+  from { left: 0; }
+  to { left: calc(100% - 64px); }
+}
+
 .fiber-pulse {
   stroke-dasharray: 50 950;
   stroke-dashoffset: 60;

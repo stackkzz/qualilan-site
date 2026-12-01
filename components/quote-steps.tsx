@@ -13,7 +13,7 @@ function SearchMock() {
       </div>
       {["Patch cord Gigalan Green Cat.6 5 m azul", "Patch cord Gigalan Green Cat.6 3 m vermelho"].map((name) => (
         <div key={name} className="mt-2 flex items-center gap-3 rounded-lg bg-white p-2">
-          <span className="grid size-9 place-items-center rounded-md bg-royal/8 text-royal">
+          <span className="grid size-9 place-items-center rounded-full bg-royal/8 text-royal">
             <span className="icon text-lg!">cable</span>
           </span>
           <span className="text-xs">

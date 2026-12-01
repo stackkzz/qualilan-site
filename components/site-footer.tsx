@@ -64,7 +64,7 @@ export function SiteFooter() {
                     target="_blank"
                     rel="noopener"
                     aria-label={s.label}
-                    className="grid size-10 place-items-center rounded-lg border border-white/15 text-white/70 transition-colors hover:border-laranja hover:bg-laranja hover:text-profundo"
+                    className="grid size-10 place-items-center rounded-full border border-white/15 text-white/70 transition-colors hover:border-laranja hover:bg-laranja hover:text-profundo"
                   >
                     <svg viewBox="0 0 24 24" className="size-[18px]" aria-hidden>
                       {socialIcons[s.label]}

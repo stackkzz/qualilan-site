@@ -139,19 +139,46 @@ export default function Home() {
       {/* Categorias */}
       <CategoriesSection />
 
-      {/* Diferenciais, com os ícones do site institucional */}
-      <section id="segmentos" className="bg-offwhite py-24 md:py-32">
+      {/* Diferenciais: um "backbone" de fibra liga cinco nós redondos (o símbolo da marca é redondo),
+          com um pulso de luz correndo por ele. No celular o trilho fica na vertical. */}
+      <section id="segmentos" className="relative isolate overflow-hidden bg-profundo py-24 text-white md:py-32">
+        <div aria-hidden className="tech-grid absolute inset-0 -z-10 opacity-60" />
         <div className="mx-auto max-w-6xl px-5">
-          <SectionHeading title="Por que grandes empresas confiam na Qualilan" />
-          <ul className="reveal mt-14 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-5">
-            {differentials.map((d) => (
-              <li key={d.title} className="group">
-                <IconTile icon={d.icon} size="lg" />
-                <h3 className="mt-5 font-semibold leading-snug text-profundo">{d.title}</h3>
-                <p className="mt-2 text-[15px] leading-relaxed text-marinho/65">{d.text}</p>
-              </li>
-            ))}
-          </ul>
+          <div className="flex flex-col gap-10 md:flex-row md:items-end md:justify-between">
+            <SectionHeading
+              light
+              title="Por que grandes empresas confiam na Qualilan"
+              text="Universidades, hospitais, indústrias e data centers que não podem parar escolhem quem entrega, orienta e responde."
+            />
+            <div className="relative grid size-40 shrink-0 place-items-center self-start rounded-full border-2 border-laranja/70 md:self-auto">
+              <span aria-hidden className="absolute inset-2 rounded-full border border-white/10" />
+              <span className="text-center leading-none">
+                <span className="block text-6xl font-bold tracking-tight">25</span>
+                <span className="mt-1 block text-sm font-medium text-white/70">anos de mercado</span>
+              </span>
+            </div>
+          </div>
+
+          <div className="relative mt-16">
+            <div aria-hidden className="backbone absolute bottom-8 left-8 top-8 w-px bg-gradient-to-b from-royal via-[#8EA2FF] to-laranja lg:bottom-auto lg:left-[10%] lg:right-[10%] lg:top-8 lg:h-px lg:w-auto lg:bg-gradient-to-r">
+              <span className="backbone-pulse" />
+            </div>
+            <ul className="relative grid gap-10 lg:grid-cols-5 lg:gap-6">
+              {differentials.map((d) => (
+                <li key={d.title} className="group flex gap-5 lg:flex-col lg:items-center lg:text-center">
+                  <span className="grid size-16 shrink-0 place-items-center rounded-full bg-[#1A2056] text-amarelo ring-1 ring-white/15 transition-colors duration-300 group-hover:bg-laranja group-hover:text-profundo">
+                    <span aria-hidden className="icon icon-hover-fill text-[1.75rem]!">
+                      {d.icon}
+                    </span>
+                  </span>
+                  <div>
+                    <h3 className="font-semibold leading-snug lg:mt-2">{d.title}</h3>
+                    <p className="mt-2 text-[15px] leading-relaxed text-white/65">{d.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
 
@@ -238,9 +265,36 @@ export default function Home() {
             {customProjects.map((p) => (
               <li key={p.partner} className="group flex flex-col overflow-hidden rounded-3xl bg-[#1A2056] ring-1 ring-white/10 transition-shadow hover:ring-white/25">
                 {/* Visual próprio de cada parceiro: fibras para a rede óptica, racks para o data center */}
-                <div className="relative isolate h-48 overflow-hidden border-b border-white/10 bg-marinho/40">
-                  <div aria-hidden className="tech-grid absolute inset-0 -z-10" />
-                  {p.visual === "fiber" ? <FiberLines masked={false} /> : <RackVisual />}
+                <div className="relative isolate h-56 overflow-hidden border-b border-white/10 bg-marinho/40 md:h-64">
+                  {"image" in p ? (
+                    <>
+                      <Image
+                        src={p.image}
+                        alt={p.imageAlt}
+                        fill
+                        sizes="(min-width: 768px) 560px, 100vw"
+                        className="object-cover transition-transform duration-[1.5s] group-hover:scale-105"
+                      />
+                      <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#1A2056] via-transparent to-transparent" />
+                      {/* LEDs piscando por cima da foto do data center */}
+                      {p.visual === "rack" && (
+                        <span aria-hidden className="absolute inset-0">
+                          {LEDS.map(([x, y, c], i) => (
+                            <span
+                              key={i}
+                              className="led absolute size-1.5 rounded-full"
+                              style={{ left: `${x}%`, top: `${y}%`, background: c, boxShadow: `0 0 8px 2px ${c}`, animationDelay: `${(i * 0.37) % 2.4}s` }}
+                            />
+                          ))}
+                        </span>
+                      )}
+                    </>
+                  ) : (
+                    <>
+                      <div aria-hidden className="tech-grid absolute inset-0 -z-10" />
+                      {p.visual === "fiber" ? <FiberLines masked={false} /> : <RackVisual />}
+                    </>
+                  )}
                 </div>
                 <div className="flex flex-1 flex-col p-8">
                   <Image src={p.logo} alt={p.partner} width={140} height={32} className="h-8 w-auto self-start" />
@@ -281,11 +335,12 @@ export default function Home() {
       {/* Chamada final: faixa de ponta a ponta, com o mesmo fundo de grade e fibras do Sobre */}
       <section className="relative isolate overflow-hidden bg-profundo py-20 text-white md:py-28">
         <div aria-hidden className="tech-grid absolute inset-0 -z-10" />
-        <FiberLines className="-z-10" />
+        {/* Fios mais fracos atrás do texto, inteiros em volta do símbolo */}
+        <FiberLines className="-z-10 [mask-image:linear-gradient(to_right,rgb(0_0_0/0.3),rgb(0_0_0/0.3)_40%,black_60%)]" spread masked={false} />
         <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 md:grid-cols-[1.2fr_0.8fr]">
           <div className="reveal-title max-w-xl">
             <h2 className="text-3xl font-bold tracking-[-0.02em] md:text-[2.75rem] md:leading-[1.1]">
-              Você busca produtos de rede de qualidade, entrega rápida e suporte especializado?
+              Você procura soluções de alta performance, entrega rápida e suporte especializado?
             </h2>
             <p className="mt-5 text-[17px] leading-relaxed text-white/70">
               Nossa equipe analisa a sua necessidade e envia uma cotação personalizada.
@@ -301,8 +356,10 @@ export default function Home() {
               </Link>
             </div>
           </div>
-          {/* Símbolo Q limpo (o manual proíbe brilho e sombra no logo), com anéis de sinal ao redor. */}
+          {/* Símbolo Q limpo (o manual proíbe brilho e sombra no logo), com anéis de sinal ao redor.
+              Disco sólido atrás do símbolo: os fios passam por baixo e nunca cruzam o logo. */}
           <div aria-hidden className="pointer-events-none relative mx-auto hidden aspect-square w-full max-w-[22rem] md:block">
+            <span className="absolute inset-6 rounded-full bg-profundo ring-1 ring-white/10" />
             {[0, 1, 2].map((i) => (
               <span
                 key={i}
@@ -323,6 +380,13 @@ export default function Home() {
     </main>
   );
 }
+
+// LEDs de status sobre a foto do data center: posição (% da área) e cor.
+const LEDS: [number, number, string][] = [
+  [4, 30, "#4ade80"], [8, 52, "#fbbf24"], [17, 38, "#4ade80"], [19, 70, "#60a5fa"], [26, 46, "#4ade80"],
+  [31, 62, "#fbbf24"], [35, 40, "#60a5fa"], [66, 44, "#4ade80"], [71, 58, "#60a5fa"], [76, 36, "#4ade80"],
+  [84, 66, "#fbbf24"], [88, 42, "#4ade80"], [93, 56, "#60a5fa"], [96, 74, "#4ade80"],
+];
 
 // Só categorias com produto; o título usa a contagem real do catálogo (arredondada para baixo).
 async function CategoriesSection() {
@@ -347,7 +411,7 @@ async function CategoriesSection() {
                   href={`/catalogo/${c.slug}`}
                   className="group relative isolate flex h-full flex-col items-start gap-3 overflow-hidden px-4 py-5 before:absolute before:inset-0 before:-z-10 before:origin-bottom before:scale-y-0 before:bg-profundo before:transition-transform before:duration-300 hover:before:scale-y-100 focus-visible:before:scale-y-100 sm:flex-row sm:items-center sm:gap-4 sm:px-5 sm:py-6"
                 >
-                  <span className="grid size-11 shrink-0 place-items-center rounded-lg bg-royal/8 text-royal transition-colors duration-300 group-hover:bg-white/10 group-hover:text-amarelo">
+                  <span className="grid size-11 shrink-0 place-items-center rounded-full bg-royal/8 text-royal transition-colors duration-300 group-hover:bg-white/10 group-hover:text-amarelo">
                     <span className="icon icon-hover-fill">{c.icon}</span>
                   </span>
                   <span className="font-medium leading-snug text-profundo transition-colors duration-300 group-hover:text-white">{c.name}</span>
@@ -360,7 +424,7 @@ async function CategoriesSection() {
                 href="/catalogo"
                 className="group flex h-full flex-col items-start gap-3 bg-profundo px-4 py-5 text-white transition-colors hover:bg-royal sm:flex-row sm:items-center sm:gap-4 sm:px-5 sm:py-6"
               >
-                <span className="grid size-11 shrink-0 place-items-center rounded-lg bg-white/10 text-amarelo">
+                <span className="grid size-11 shrink-0 place-items-center rounded-full bg-white/10 text-amarelo">
                   <span aria-hidden className="icon">
                     grid_view
                   </span>

@@ -70,7 +70,7 @@ export function Perks({ title, intro }: { title: string; intro: string }) {
       <ul className="mt-7 space-y-6">
         {perks.map((p) => (
           <li key={p.icon} className="flex gap-4">
-            <span className="grid size-11 shrink-0 place-items-center rounded-md bg-royal/10 text-royal">
+            <span className="grid size-11 shrink-0 place-items-center rounded-full bg-royal/10 text-royal">
               <span aria-hidden className="icon">
                 {p.icon}
               </span>
