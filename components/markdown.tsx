@@ -36,7 +36,8 @@ export function parseBlocks(source: string): Block[] {
 
 // Só links do próprio site ou http(s): bloqueia javascript: e afins.
 function safeHref(url: string) {
-  return url.startsWith("/") || /^https?:\/\//.test(url) ? url : null;
+  // "//site" também começa com "/", mas abre outro domínio: só caminhos internos ou http(s).
+  return (url.startsWith("/") && !url.startsWith("//")) || /^https?:\/\//.test(url) ? url : null;
 }
 
 export function inline(text: string): ReactNode[] {

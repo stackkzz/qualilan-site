@@ -22,7 +22,10 @@ async function ProductList({ searchParams }: { searchParams: PageProps<"/admin/p
     .from("products")
     .select("id, slug, sku, name, category, brand, image_url, in_stock, description, published")
     .order("updated_at", { ascending: false });
-  if (error) throw new Error(error.message);
+  if (error) {
+    console.error(error);
+    throw new Error("Falha ao carregar os dados do painel.");
+  }
 
   const published = new Map(data.map((r) => [r.id as string, r.published as boolean]));
   const list = searchProducts(data.map(toProduct), { q, categoria });

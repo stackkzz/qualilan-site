@@ -19,7 +19,10 @@ async function PostList({ searchParams }: { searchParams: PageProps<"/admin/blog
     .from("posts")
     .select("id, title, category, cover_url, published, published_at")
     .order("published_at", { ascending: false });
-  if (error) throw new Error(error.message);
+  if (error) {
+    console.error(error);
+    throw new Error("Falha ao carregar os dados do painel.");
+  }
 
   return (
     <>

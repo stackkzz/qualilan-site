@@ -16,7 +16,10 @@ async function RequestList() {
     .neq("status", "arquivado")
     .order("created_at", { ascending: false })
     .limit(200);
-  if (error) throw new Error(error.message);
+  if (error) {
+    console.error(error);
+    throw new Error("Falha ao carregar os dados do painel.");
+  }
 
   return (
     <>

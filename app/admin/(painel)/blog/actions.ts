@@ -42,7 +42,10 @@ export async function savePost(_: FormState, formData: FormData): Promise<FormSt
     if (file.size > MAX_IMAGE_BYTES) return { error: "A capa precisa ter até 4 MB." };
     const path = `blog/${slugify(title) || "post"}-${crypto.randomUUID().slice(0, 8)}.${ext}`;
     const { error } = await supabase.storage.from(BUCKET).upload(path, file, { contentType: file.type });
-    if (error) return { error: `Não foi possível enviar a capa: ${error.message}` };
+    if (error) {
+      console.error("blog: upload da capa", error);
+      return { error: "Não foi possível enviar a capa. Tente de novo." };
+    }
     cover_url = supabase.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
   }
 
@@ -51,7 +54,10 @@ export async function savePost(_: FormState, formData: FormData): Promise<FormSt
       .from("posts")
       .update({ ...fields, ...(cover_url ? { cover_url } : {}) })
       .eq("id", id);
-    if (error) return { error: `Não foi possível salvar: ${error.message}` };
+    if (error) {
+      console.error("blog: salvar", error);
+      return { error: "Não foi possível salvar. Tente de novo." };
+    }
   } else {
     // O link do artigo nasce do título e não muda depois, para não quebrar links já compartilhados.
     const base = slugify(title) || "post";
@@ -59,7 +65,10 @@ export async function savePost(_: FormState, formData: FormData): Promise<FormSt
     for (let attempt = 0; ; attempt++) {
       const { error } = await supabase.from("posts").insert({ ...fields, slug, cover_url: cover_url ?? null });
       if (!error) break;
-      if (error.code !== "23505" || attempt >= 3) return { error: `Não foi possível criar: ${error.message}` };
+      if (error.code !== "23505" || attempt >= 3) {
+        console.error("blog: criar", error);
+        return { error: "Não foi possível criar o post. Tente de novo." };
+      }
       slug = `${base}-${crypto.randomUUID().slice(0, 4)}`;
     }
   }

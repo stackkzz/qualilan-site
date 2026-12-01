@@ -18,7 +18,10 @@ async function Review({ searchParams }: { searchParams: PageProps<"/admin/revisa
     .select("id, slug, name, source_name, category, image_url, name_reviewed")
     .order("category")
     .order("name");
-  if (error) throw new Error(error.message);
+  if (error) {
+    console.error(error);
+    throw new Error("Falha ao carregar os dados do painel.");
+  }
   const done = data.filter((p) => p.name_reviewed).length;
   const list = all ? data : data.filter((p) => !p.name_reviewed);
 

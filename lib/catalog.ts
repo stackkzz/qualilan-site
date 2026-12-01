@@ -63,7 +63,10 @@ export async function getProducts(): Promise<Product[]> {
     .select("id, slug, sku, name, category, brand, image_url, in_stock, description, mfr_code, unit, subcategory")
     .eq("published", true)
     .order("name");
-  if (error) throw new Error(`Falha ao carregar produtos: ${error.message}`);
+  if (error) {
+    console.error(error);
+    throw new Error("Falha ao carregar produtos.");
+  }
   return (data as ProductRow[]).map(toProduct);
 }
 

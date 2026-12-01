@@ -72,7 +72,10 @@ export async function saveProduct(_: FormState, formData: FormData): Promise<For
     if (file.size > MAX_IMAGE_BYTES) return { error: "A foto precisa ter até 4 MB." };
     const path = `${slugify(name) || "produto"}-${crypto.randomUUID().slice(0, 8)}.${ext}`;
     const { error } = await supabase.storage.from(BUCKET).upload(path, file, { contentType: file.type });
-    if (error) return { error: `Não foi possível enviar a foto: ${error.message}` };
+    if (error) {
+      console.error("produto: upload da foto", error);
+      return { error: "Não foi possível enviar a foto. Tente de novo." };
+    }
     image_url = supabase.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
   }
 
@@ -81,7 +84,10 @@ export async function saveProduct(_: FormState, formData: FormData): Promise<For
       .from("products")
       .update({ ...fields, ...(image_url ? { image_url } : {}) })
       .eq("id", id);
-    if (error) return { error: `Não foi possível salvar: ${error.message}` };
+    if (error) {
+      console.error("produto: salvar", error);
+      return { error: "Não foi possível salvar. Tente de novo." };
+    }
   } else {
     // O link do produto nasce do nome e não muda depois, para não quebrar links já compartilhados.
     const base = slugify(name) || "produto";
@@ -89,7 +95,10 @@ export async function saveProduct(_: FormState, formData: FormData): Promise<For
     for (let attempt = 0; ; attempt++) {
       const { error } = await supabase.from("products").insert({ ...fields, slug, image_url: image_url ?? null });
       if (!error) break;
-      if (error.code !== "23505" || attempt >= 3) return { error: `Não foi possível criar: ${error.message}` };
+      if (error.code !== "23505" || attempt >= 3) {
+        console.error("produto: criar", error);
+        return { error: "Não foi possível criar o produto. Tente de novo." };
+      }
       slug = `${base}-${crypto.randomUUID().slice(0, 4)}`;
     }
   }

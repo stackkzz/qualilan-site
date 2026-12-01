@@ -23,7 +23,10 @@ export async function getPosts(): Promise<Post[]> {
     .select("slug, title, excerpt, category, cover_url, body, published_at")
     .eq("published", true)
     .order("published_at", { ascending: false });
-  if (error) throw new Error(`Falha ao carregar o blog: ${error.message}`);
+  if (error) {
+    console.error(error);
+    throw new Error("Falha ao carregar o blog.");
+  }
   return data.map((r) => ({
     slug: r.slug,
     title: r.title,

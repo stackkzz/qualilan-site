@@ -27,7 +27,10 @@ async function loadMetrics() {
     supabase.from("site_events").select("type, query, items, created_at").gte("created_at", since).order("created_at").limit(20000),
     supabase.from("products").select("id, slug, sku, name, category, brand, image_url, in_stock, description, mfr_code"),
   ]);
-  if (error) throw new Error(error.message);
+  if (error) {
+    console.error(error);
+    throw new Error("Falha ao carregar os dados do painel.");
+  }
   const list = (events ?? []) as Event[];
   const products = (rows ?? []).map(toProduct);
   const bySlug = new Map(products.map((p) => [p.slug, p]));
