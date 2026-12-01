@@ -216,7 +216,8 @@ export default function Home() {
               title="Por que grandes empresas confiam na Qualilan"
               text="Universidades, hospitais, indústrias e data centers que não podem parar escolhem quem entrega, orienta e responde."
             />
-            <div className="relative grid size-40 shrink-0 place-items-center self-start rounded-full border-2 border-laranja/70 md:self-auto">
+            {/* Só no computador: no celular ficava sozinho e repetia o primeiro item ("25 anos de experiência") */}
+            <div className="relative hidden size-40 shrink-0 place-items-center rounded-full border-2 border-laranja/70 md:grid">
               <span
                 aria-hidden
                 className="absolute inset-2 rounded-full border border-white/10"
