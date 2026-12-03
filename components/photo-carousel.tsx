@@ -80,14 +80,6 @@ export function PhotoCarousel({
           </button>
         ))}
       {many && (
-        <div className="absolute right-4 top-4 z-10 flex items-center gap-2 rounded-full bg-marinho/60 px-3 py-1.5 text-xs font-semibold tabular-nums text-white backdrop-blur-sm">
-          <span aria-hidden className="icon text-base!">
-            photo_library
-          </span>
-          {active + 1}/{photos.length}
-        </div>
-      )}
-      {many && (
         <div className="absolute bottom-4 right-4 z-10 flex gap-1.5 rounded-full bg-marinho/50 px-2.5 py-2 backdrop-blur-sm">
           {photos.map((p, i) => (
             <button
