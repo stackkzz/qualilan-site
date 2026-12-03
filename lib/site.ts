@@ -63,7 +63,7 @@ export const brands = [
 export const units = [
   { city: "Campinas", note: "Matriz", address: "R. Anita Moretzsohn, 336, Jardim Santana, Campinas, SP, 13088-603", phone: "(19) 3256-1042" },
   { city: "São Paulo", address: "R. Benedito Campos Morais, 230, Vila Anastácio, São Paulo, SP, 05094-010", phone: "(11) 3714-0818" },
-  { city: "Bauru", note: "Central SAC", address: "R. Jorge Pimentel, 5-54, Vila Engler, Bauru, SP, 17047-010", phone: "(14) 3021-0437" },
+  { city: "Bauru", address: "R. Jorge Pimentel, 5-54, Vila Engler, Bauru, SP, 17047-010", phone: "(14) 3021-0437" },
   { city: "Jacareí", address: "Rod. Geraldo Scavone, 2080, Galpão U20, Jardim Califórnia, Jacareí, SP, 12305-490", phone: "(12) 3958-7735" },
   { city: "Santa Rita do Sapucaí", address: "R. Capitão Vicente Ribeiro do Vale, 354, Santa Rita do Sapucaí, MG, 37540-000", phone: "(35) 3471-4172" },
 ];
@@ -89,6 +89,7 @@ export const partners = [
   { name: "Motorola", logo: "/ref/logos/motorola.png", w: 147, h: 52 },
   { name: "Control iD", logo: "/ref/logos/controlid.png", w: 132, h: 23 },
   { name: "Brother", logo: "/ref/logos/brother.png", w: 121, h: 46 },
+  { name: "Hikvision", logo: "/ref/logos/hikvision.png", w: 723, h: 92 },
   { name: "Multiway", logo: "/ref/logos/multiway.png", w: 199, h: 28 },
   { name: "Dutotec", logo: "/ref/logos/dutotec.png", w: 146, h: 28 },
   { name: "Tramontina", logo: "/ref/logos/tramontina.png", w: 161, h: 33 },

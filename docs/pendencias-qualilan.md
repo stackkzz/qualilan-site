@@ -48,3 +48,11 @@ Lista para levar na apresentação do site novo. Os itens marcados como "decisã
 - **Pedidos por e-mail:** ficam em /admin/pedidos. Se quiserem aviso por e-mail a cada pedido novo, é preciso um serviço de envio (ex.: Resend), com o domínio da Qualilan.
 - **Foto do topo em alta:** a atual tem 1400 px; uma foto própria com 2400 px ou mais deixaria o topo nítido em telas grandes.
 - **Uma foto de produto (cód. 36014)** não tem versão original na loja e segue em baixa resolução.
+
+## Pedidos do sócio (dez/2026)
+
+- **Fotos das unidades (Maira):** fotos de cada unidade (fachada, estoque, equipe) para o carrossel do topo de Quem somos. Hoje ele mostra as 4 fotos de eventos que já temos.
+- **Mais fotos por evento:** fotos extras do Next Business, do treinamento Control iD com a SmartFast e do treinamento para condomínios, para os carrosséis de "Por dentro da Qualilan".
+- **Posts dos eventos no blog:** quando existirem, cada card de evento passa a levar para o post dele.
+- **Textos das páginas de marca (/marcas):** confirmar, marca por marca, "distribuidor autorizado" e "um dos principais distribuidores do Brasil" (Lightera, Ubiquiti, TP-Link, Motorola, Control iD, Brother e Hikvision).
+- **Hikvision:** ainda não há produtos Hikvision no catálogo; a página da marca e o slide do topo levam para orçamento pelo WhatsApp.

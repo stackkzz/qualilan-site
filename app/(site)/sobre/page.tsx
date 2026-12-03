@@ -5,6 +5,7 @@ import { IconTile } from "@/components/icon-tile";
 import { WhatsAppIcon, whatsappButtonClass } from "@/components/whatsapp-icon";
 import { googleRating, site, whatsappLink } from "@/lib/site";
 import { FiberLines } from "@/components/fiber-lines";
+import { PhotoCarousel } from "@/components/photo-carousel";
 import { socialIcons } from "@/components/social-icons";
 import { Spotlight } from "@/components/spotlight";
 import condominios from "@/public/ref/instagram/condominios-treinamento.jpg";
@@ -66,6 +67,14 @@ const areas = [
   { icon: "electrical_services", title: "Elétrica", text: "Cabos elétricos e acabamento para instalações organizadas e seguras.", href: "/catalogo/cabos-eletricos", cta: "Ver cabos elétricos" },
 ];
 
+// Topo: fotos reais da Qualilan, trocando sozinhas.
+const heroPhotos = [
+  { src: equipe, alt: "Equipe Qualilan com parceiros premiados no Next Business Bauru 2026", caption: "Next Business Bauru 2026" },
+  { src: palestra, alt: "Palestra no Next Business Bauru, com o telão do evento e a plateia", caption: "Next Business Bauru 2026" },
+  { src: smartfast, alt: "Instrutor da Control iD treinando a equipe técnica da SmartFast", caption: "Capacitação Control iD" },
+  { src: condominios, alt: "Turma do treinamento de controle de acesso para condomínios, em Bauru", caption: "Treinamento em Bauru" },
+];
+
 const sustainability = [
   { icon: "cable", title: "GigaLAN Green, da Lightera", text: "Cabeamento estruturado com proposta mais sustentável, para projetos que olham para o impacto ambiental." },
   { icon: "local_hospital", title: "Programa Green IT", text: "Projeto de tecnologia e sustentabilidade com a Unimed Araraquara, um dos nossos cases." },
@@ -77,9 +86,8 @@ export default function AboutPage() {
     <main className="overflow-x-clip bg-white">
       {/* Hero dividido: texto e foto real da equipe */}
       <section className="relative isolate overflow-hidden bg-profundo text-white">
-        {/* Fundo: grade técnica + fibras com pulsos de luz + brilho atrás da foto */}
+        {/* Fundo: grade técnica + brilho atrás das fotos (sem os fios, pedido da Qualilan) */}
         <div aria-hidden className="tech-grid absolute inset-0 -z-10" />
-        <FiberLines className="-z-10" />
         <div aria-hidden className="q-glow absolute right-[8%] top-1/2 -z-10 size-[34rem] -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(49_46_127/0.9),transparent)]" />
         <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 pt-16 pb-28 md:pt-24 md:pb-36 lg:grid-cols-[1.1fr_0.9fr]">
           <div>
@@ -91,15 +99,14 @@ export default function AboutPage() {
               elétrica, com time técnico especializado.
             </p>
           </div>
-          <figure className="relative">
-            <div className="relative aspect-[16/11] overflow-hidden rounded-3xl ring-1 ring-white/15 shadow-[0_30px_80px_-30px_rgba(0,0,26,0.9)]">
-              <Image src={equipe} alt="Equipe Qualilan com parceiros premiados no Next Business Bauru 2026" fill preload placeholder="blur" sizes="(min-width: 1024px) 520px, 100vw" className="hero-photo object-cover object-top" />
-            </div>
-            <figcaption className="float-a absolute -bottom-5 left-6 flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-semibold text-profundo shadow-lg">
-              <span className="icon icon-fill text-lg! text-laranja">event</span>
-              Next Business Bauru 2026
-            </figcaption>
-          </figure>
+          {/* shortcut: só fotos de eventos por enquanto; entram as fotos de cada unidade quando a Qualilan (Maira) enviar */}
+          <PhotoCarousel
+            photos={heroPhotos}
+            preload
+            sizes="(min-width: 1024px) 520px, 100vw"
+            imageClassName="hero-photo object-cover object-top"
+            className="aspect-[16/11] rounded-3xl ring-1 ring-white/15 shadow-[0_30px_80px_-30px_rgba(0,0,26,0.9)]"
+          />
         </div>
       </section>
 
@@ -188,7 +195,15 @@ export default function AboutPage() {
           <div className="reveal mt-12 grid gap-5 lg:grid-cols-3">
             {/* Foto diferente da do topo: o palco do evento, com o telão do Next Business */}
             <article className="group relative isolate flex min-h-[26rem] flex-col justify-end overflow-hidden rounded-3xl p-8 text-white lg:col-span-2">
-              <Image src={palestra} alt="Palestra no Next Business Bauru, com o telão do evento e a plateia" fill placeholder="blur" sizes="(min-width: 1024px) 760px, 100vw" className="-z-20 object-cover object-[50%_30%] transition-transform duration-700 group-hover:scale-105" />
+              <PhotoCarousel
+                photos={[
+                  { src: palestra, alt: "Palestra no Next Business Bauru, com o telão do evento e a plateia" },
+                  { src: equipe, alt: "Equipe Qualilan com parceiros premiados no Next Business Bauru 2026" },
+                ]}
+                sizes="(min-width: 1024px) 760px, 100vw"
+                imageClassName="object-cover object-[50%_30%]"
+                className="absolute! inset-0 -z-20"
+              />
               <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-marinho via-marinho/60 to-marinho/0" />
               <p className="text-sm font-semibold text-amarelo">Evento, novembro de 2026</p>
               <h3 className="mt-2 text-2xl font-bold">Next Business Bauru</h3>
@@ -199,7 +214,11 @@ export default function AboutPage() {
             </article>
             <article className="group flex flex-col overflow-hidden rounded-3xl border border-profundo/10">
               <div className="relative aspect-[4/3] overflow-hidden">
-                <Image src={smartfast} alt="Instrutor da Control iD treinando a equipe técnica da SmartFast" fill placeholder="blur" sizes="(min-width: 1024px) 380px, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+                <PhotoCarousel
+                  photos={[{ src: smartfast, alt: "Instrutor da Control iD treinando a equipe técnica da SmartFast" }]}
+                  sizes="(min-width: 1024px) 380px, 100vw"
+                  className="absolute! inset-0"
+                />
               </div>
               <div className="p-6">
                 <p className="text-sm font-semibold text-royal">Capacitação, setembro de 2026</p>
@@ -212,7 +231,11 @@ export default function AboutPage() {
             </article>
             <article className="group grid overflow-hidden rounded-3xl bg-offwhite sm:grid-cols-2 lg:col-span-2">
               <div className="relative aspect-[16/11] overflow-hidden sm:aspect-auto">
-                <Image src={condominios} alt="Turma do treinamento de controle de acesso para condomínios, em Bauru" fill placeholder="blur" sizes="(min-width: 1024px) 380px, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+                <PhotoCarousel
+                  photos={[{ src: condominios, alt: "Turma do treinamento de controle de acesso para condomínios, em Bauru" }]}
+                  sizes="(min-width: 1024px) 380px, 100vw"
+                  className="absolute! inset-0"
+                />
               </div>
               <div className="p-6 md:p-8">
                 <p className="text-sm font-semibold text-royal">Treinamento, setembro de 2026</p>

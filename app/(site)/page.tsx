@@ -5,8 +5,9 @@ import {
 } from "@/components/whatsapp-icon";
 import Link from "next/link";
 import { BlogTeaser } from "@/components/blog-teaser";
+import { brandPageFor, getBrand } from "@/lib/brands";
+import { HeroCarousel } from "@/components/hero-carousel";
 import { getProducts, listedCategories } from "@/lib/catalog";
-import { FiberLines } from "@/components/fiber-lines";
 import { IconTile } from "@/components/icon-tile";
 import { NetworkMap } from "@/components/network-map";
 import { QuoteSteps } from "@/components/quote-steps";
@@ -95,65 +96,103 @@ export default function Home() {
           aria-hidden
           className="absolute inset-0 bg-gradient-to-r from-profundo via-profundo/90 to-profundo/45"
         />
-        <div className="relative mx-auto max-w-6xl px-5 pb-20 pt-16 md:pb-28 md:pt-24">
-          <h1 className="hero-title max-w-2xl text-[2.5rem] font-bold leading-[1.05] tracking-[-0.03em] md:text-[4rem]">
-            Infraestrutura inteligente para a sua empresa.
-          </h1>
-          <p
-            style={{ "--i": 1 } as React.CSSProperties}
-            className="hero-in mt-6 max-w-xl text-lg leading-relaxed text-white/75"
-          >
-            Infraestrutura de rede, segurança eletrônica e conectividade das
-            marcas líderes, para empresas de todos os portes.
-          </p>
+        <div className="relative mx-auto max-w-6xl px-5 pb-16 pt-16 md:pb-24 md:pt-24">
+          <HeroCarousel labels={["Catálogo", ...heroBrands.map((h) => h.name)]}>
+            <div>
+            <h1 className="hero-title max-w-2xl text-[2.5rem] font-bold leading-[1.05] tracking-[-0.03em] md:text-[4rem]">
+              Infraestrutura inteligente para a sua empresa.
+            </h1>
+            <p
+              style={{ "--i": 1 } as React.CSSProperties}
+              className="hero-in mt-6 max-w-xl text-lg leading-relaxed text-white/75"
+            >
+              Infraestrutura de rede, segurança eletrônica e conectividade das
+              marcas líderes, para empresas de todos os portes.
+            </p>
 
-          <form
-            id="hero-search"
-            action="/catalogo"
-            role="search"
-            style={{ "--i": 2 } as React.CSSProperties}
-            className="hero-in mt-10 max-w-xl"
-          >
-            <label htmlFor="q" className="sr-only">
-              Buscar no catálogo
-            </label>
-            <div className="flex items-center rounded-xl bg-white p-1.5 pl-4 text-marinho shadow-[0_24px_60px_-24px_rgba(0,0,26,0.7)] transition-shadow focus-within:ring-4 focus-within:ring-laranja/40">
-              <span className="icon text-marinho/40">search</span>
-              <input
-                id="q"
-                name="q"
-                type="search"
-                placeholder="Nome, marca ou código"
-                className="min-w-0 flex-1 bg-transparent px-2.5 py-3 text-base outline-none placeholder:text-marinho/40 sm:px-3"
-              />
-              {/* No celular o botão vira só a seta, para o texto de exemplo caber inteiro */}
-              <button
-                type="submit"
-                aria-label="Buscar"
-                className="grid place-items-center rounded-lg bg-profundo px-3.5 py-3 text-sm font-semibold text-white transition-colors hover:bg-royal sm:px-6"
-              >
-                <span className="icon text-xl! sm:hidden">arrow_forward</span>
-                <span className="hidden sm:inline">Buscar</span>
-              </button>
+            <form
+              id="hero-search"
+              action="/catalogo"
+              role="search"
+              style={{ "--i": 2 } as React.CSSProperties}
+              className="hero-in mt-10 max-w-xl"
+            >
+              <label htmlFor="q" className="sr-only">
+                Buscar no catálogo
+              </label>
+              <div className="flex items-center rounded-xl bg-white p-1.5 pl-4 text-marinho shadow-[0_24px_60px_-24px_rgba(0,0,26,0.7)] transition-shadow focus-within:ring-4 focus-within:ring-laranja/40">
+                <span className="icon text-marinho/40">search</span>
+                <input
+                  id="q"
+                  name="q"
+                  type="search"
+                  placeholder="Nome, marca ou código"
+                  className="min-w-0 flex-1 bg-transparent px-2.5 py-3 text-base outline-none placeholder:text-marinho/40 sm:px-3"
+                />
+                {/* No celular o botão vira só a seta, para o texto de exemplo caber inteiro */}
+                <button
+                  type="submit"
+                  aria-label="Buscar"
+                  className="grid place-items-center rounded-lg bg-profundo px-3.5 py-3 text-sm font-semibold text-white transition-colors hover:bg-royal sm:px-6"
+                >
+                  <span className="icon text-xl! sm:hidden">arrow_forward</span>
+                  <span className="hidden sm:inline">Buscar</span>
+                </button>
+              </div>
+            </form>
+
+            {/* Mais procurados em pílulas: área de toque confortável no celular */}
+            <div
+              style={{ "--i": 3 } as React.CSSProperties}
+              className="hero-in mt-5 flex flex-wrap items-center gap-2 text-sm text-white/60"
+            >
+              <span className="mr-1">Mais procurados:</span>
+              {categories.slice(0, 5).map((c) => (
+                <Link
+                  key={c.slug}
+                  href={`/catalogo/${c.slug}`}
+                  className="rounded-full border border-white/20 px-3 py-1.5 text-white/85 transition-colors hover:border-white/50 hover:text-white"
+                >
+                  {c.name}
+                </Link>
+              ))}
             </div>
-          </form>
-
-          {/* Mais procurados em pílulas: área de toque confortável no celular */}
-          <div
-            style={{ "--i": 3 } as React.CSSProperties}
-            className="hero-in mt-5 flex flex-wrap items-center gap-2 text-sm text-white/60"
-          >
-            <span className="mr-1">Mais procurados:</span>
-            {categories.slice(0, 5).map((c) => (
-              <Link
-                key={c.slug}
-                href={`/catalogo/${c.slug}`}
-                className="rounded-full border border-white/20 px-3 py-1.5 text-white/85 transition-colors hover:border-white/50 hover:text-white"
-              >
-                {c.name}
-              </Link>
+            </div>
+            {heroBrands.map((h) => (
+              <div key={h.slug} className="max-w-2xl">
+                <div className="flex flex-wrap items-center gap-3">
+                  <span className="grid h-14 place-items-center rounded-xl bg-white px-5">
+                    <Image src={h.logo} alt={h.name} width={h.logoW} height={h.logoH} className="h-7 w-auto max-w-40 object-contain" />
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-laranja px-3 py-1 text-xs font-semibold text-profundo">
+                    <span aria-hidden className="icon text-base!">
+                      verified
+                    </span>
+                    Distribuidor autorizado
+                  </span>
+                </div>
+                <h2 className="mt-6 text-[2.25rem] font-bold leading-[1.08] tracking-[-0.03em] md:text-[3.25rem]">{h.title}</h2>
+                <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/75">{h.text}</p>
+                <div className="mt-8 flex flex-wrap gap-3">
+                  <Link
+                    href={`/marcas/${h.slug}`}
+                    className="inline-flex items-center gap-2 rounded-lg bg-white px-6 py-3.5 font-semibold text-profundo transition-colors hover:bg-amarelo"
+                  >
+                    Conheça a linha {h.name}
+                  </Link>
+                  <a
+                    href={whatsappLink(`Olá, Qualilan! Gostaria de um orçamento de produtos ${h.name}.`)}
+                    target="_blank"
+                    rel="noopener"
+                    className="inline-flex items-center gap-2 rounded-lg border border-white/30 px-6 py-3.5 font-semibold text-white transition-colors hover:bg-white/10"
+                  >
+                    <WhatsAppIcon className="size-5" />
+                    Pedir orçamento
+                  </a>
+                </div>
+              </div>
             ))}
-          </div>
+          </HeroCarousel>
         </div>
       </section>
 
@@ -181,13 +220,31 @@ export default function Home() {
                     aria-hidden={copy || undefined}
                     className={copy ? "marquee-copy shrink-0" : "shrink-0"}
                   >
-                    <Image
-                      src={p.logo}
-                      alt={copy ? "" : p.name}
-                      width={Math.round((p.w * 40) / p.h)}
-                      height={40}
-                      className="h-10 w-32 object-contain"
-                    />
+                    {(() => {
+                      const logo = (
+                        <Image
+                          src={p.logo}
+                          alt={copy ? "" : p.name}
+                          width={Math.round((p.w * 40) / p.h)}
+                          height={40}
+                          className="h-10 w-32 object-contain"
+                        />
+                      );
+                      // Logo de fabricante com página própria leva para ela (história + produtos da marca).
+                      const page = brandPageFor(p.name);
+                      return page ? (
+                        <Link
+                          href={`/marcas/${page.slug}`}
+                          tabIndex={copy ? -1 : undefined}
+                          aria-label={copy ? undefined : `Produtos e soluções ${page.name}`}
+                          className="block opacity-80 transition-opacity hover:opacity-100"
+                        >
+                          {logo}
+                        </Link>
+                      ) : (
+                        logo
+                      );
+                    })()}
                   </li>
                 );
               })}
@@ -444,15 +501,9 @@ export default function Home() {
 
       <BlogTeaser />
 
-      {/* Chamada final: faixa de ponta a ponta, com o mesmo fundo de grade e fibras do Sobre */}
+      {/* Chamada final: fundo de grade sem fios (pedido da Qualilan); o destaque é o fio verde em volta do WhatsApp */}
       <section className="relative isolate overflow-hidden bg-profundo py-20 text-white md:py-28">
         <div aria-hidden className="tech-grid absolute inset-0 -z-10" />
-        {/* Fios mais fracos atrás do texto, inteiros em volta do símbolo */}
-        <FiberLines
-          className="-z-10 [mask-image:linear-gradient(to_right,rgb(0_0_0/0.3),rgb(0_0_0/0.3)_40%,black_60%)]"
-          spread
-          masked={false}
-        />
         <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 md:grid-cols-[1.2fr_0.8fr]">
           <div className="reveal-title max-w-xl">
             <h2 className="text-3xl font-bold tracking-[-0.02em] md:text-[2.75rem] md:leading-[1.1]">
@@ -464,9 +515,11 @@ export default function Home() {
               personalizada.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <WhatsAppButton message={quoteMessage}>
-                Solicitar orçamento
-              </WhatsAppButton>
+              <span className="wa-fiber">
+                <WhatsAppButton message={quoteMessage}>
+                  Solicitar orçamento
+                </WhatsAppButton>
+              </span>
               <Link
                 href="/catalogo"
                 className="inline-flex items-center gap-1 rounded-full px-5 py-3 font-semibold text-white/80 hover:text-white"
@@ -503,6 +556,16 @@ export default function Home() {
     </main>
   );
 }
+
+// Slides de marca do carrossel do topo (pedido da Qualilan: Lightera, Hikvision, Ubiquiti e TP-Link).
+const heroBrands = (
+  [
+    { slug: "lightera", title: "Lightera, a nova Furukawa, com pronta entrega.", text: "Cabeamento Gigalan e Multilan, fibra óptica e a rede óptica LaserWay, com estoque em SP e MG." },
+    { slug: "hikvision", title: "Hikvision para projetos de segurança completos.", text: "Câmeras com inteligência artificial, gravadores NVR e controle de acesso, com apoio técnico no projeto." },
+    { slug: "ubiquiti", title: "Ubiquiti UniFi: Wi-Fi corporativo sem mensalidade.", text: "Access points Wi-Fi 6, rádios airMAX e gerenciamento centralizado da rede." },
+    { slug: "tp-link", title: "TP-Link Omada para a rede da sua empresa.", text: "Switches gerenciáveis e PoE, roteadores VPN e controle centralizado com pronta entrega." },
+  ] as const
+).map((h) => ({ ...h, ...getBrand(h.slug)! }));
 
 // Só categorias com produto; o título usa a contagem real do catálogo (arredondada para baixo).
 async function CategoriesSection() {

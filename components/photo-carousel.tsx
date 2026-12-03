@@ -1,0 +1,81 @@
+"use client";
+
+import Image, { type StaticImageData } from "next/image";
+import { useEffect, useState } from "react";
+
+export type CarouselPhoto = { src: StaticImageData | string; alt: string; caption?: string };
+
+// Fotos que trocam sozinhas (5 s) com bolinhas para escolher. Com uma foto só, vira foto comum.
+// Para no mouse e não troca sozinho para quem pede menos movimento.
+export function PhotoCarousel({
+  photos,
+  sizes,
+  className = "",
+  imageClassName = "object-cover",
+  preload,
+}: {
+  photos: CarouselPhoto[];
+  sizes: string;
+  className?: string;
+  imageClassName?: string;
+  preload?: boolean;
+}) {
+  const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const many = photos.length > 1;
+
+  useEffect(() => {
+    if (!many || paused || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const t = window.setTimeout(() => setActive((a) => (a + 1) % photos.length), 5000);
+    return () => window.clearTimeout(t);
+  }, [active, paused, many, photos.length]);
+
+  const caption = photos[active]?.caption;
+  return (
+    <div
+      className={`relative overflow-hidden ${className}`}
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      aria-roledescription={many ? "carrossel" : undefined}
+    >
+      {photos.map((p, i) => (
+        <Image
+          key={i}
+          src={p.src}
+          alt={p.alt}
+          fill
+          sizes={sizes}
+          preload={preload && i === 0}
+          placeholder={typeof p.src === "string" ? "empty" : "blur"}
+          aria-hidden={i !== active}
+          className={`transition-opacity duration-700 ${imageClassName} ${i === active ? "opacity-100" : "opacity-0"}`}
+        />
+      ))}
+      {caption && (
+        <span className="absolute bottom-4 left-4 flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-semibold text-profundo shadow-lg">
+          <span aria-hidden className="icon icon-fill text-lg! text-laranja">
+            event
+          </span>
+          {caption}
+        </span>
+      )}
+      {many && (
+        <div className="absolute bottom-4 right-4 flex gap-1.5 rounded-full bg-marinho/50 px-2.5 py-2 backdrop-blur-sm">
+          {photos.map((p, i) => (
+            <button
+              key={i}
+              type="button"
+              onClick={(e) => {
+                e.preventDefault();
+                setActive(i);
+              }}
+              aria-label={`Ver foto ${i + 1} de ${photos.length}`}
+              aria-current={i === active ? "true" : undefined}
+              className={`h-1.5 rounded-full transition-all ${i === active ? "w-5 bg-white" : "w-1.5 bg-white/50 hover:bg-white/80"}`}
+            />
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}

@@ -21,7 +21,8 @@ export function SiteHeader() {
       <header className="header-scroll sticky top-0 z-40 border-b border-profundo/10 bg-white">
         <div className="mx-auto flex h-16 max-w-6xl items-center gap-6 px-5 md:h-[4.5rem]">
           <HomeLink aria-label="Qualilan, página inicial" className="shrink-0">
-            <Image src="/brand/logo-azul.png" alt="Qualilan" width={140} height={48} preload className="w-28 sm:w-[8.5rem]" />
+            {/* Logo oficial sem a tagline (mesmo arquivo do site atual da Qualilan) */}
+            <Image src="/brand/logo.svg" alt="Qualilan" width={300} height={74} preload className="h-auto w-28 sm:w-[8.5rem]" />
           </HomeLink>
 
           <nav aria-label="Principal" className="hidden md:block">
