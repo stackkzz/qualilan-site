@@ -503,14 +503,16 @@ export default function Home() {
   );
 }
 
-// Fotos de fundo do topo. Cada marca pedida (Lightera, Hikvision, Ubiquiti, TP-Link) entra com a sua foto.
-// shortcut: TP-Link entra quando houver foto própria (da Qualilan ou gerada no mesmo estilo).
+// Fotos de fundo do topo: cidade à noite (do site atual da Qualilan) e uma foto no mesmo estilo para cada marca
+// pedida (Lightera, Hikvision, Ubiquiti, TP-Link).
+// shortcut: as 4 de marca são do Unsplash (licença livre, sem crédito obrigatório), só para a demonstração;
+// trocar por fotos próprias ou licenciadas pela Qualilan antes do domínio oficial.
 const heroSlides = [
   { src: cityNight },
-  { src: "/projetos/laserway-fibra.jpg", brand: getBrand("lightera")! },
-  // Foto da própria Qualilan: palco do Next Business Bauru, com a Hikvision no telão.
-  { src: "/ref/instagram/next-business-palestra.jpg", brand: getBrand("hikvision")! },
-  { src: "/projetos/itmax-data-center.jpg", brand: getBrand("ubiquiti")! },
+  { src: "/hero/lightera.jpg", brand: getBrand("lightera")! },
+  { src: "/hero/hikvision.jpg", brand: getBrand("hikvision")! },
+  { src: "/hero/ubiquiti.jpg", brand: getBrand("ubiquiti")! },
+  { src: "/hero/tp-link.jpg", brand: getBrand("tp-link")! },
 ];
 
 // Só categorias com produto; o título usa a contagem real do catálogo (arredondada para baixo).

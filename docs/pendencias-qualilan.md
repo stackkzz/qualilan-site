@@ -56,3 +56,4 @@ Lista para levar na apresentação do site novo. Os itens marcados como "decisã
 - **Posts dos eventos no blog:** quando existirem, cada card de evento passa a levar para o post dele.
 - **Textos das páginas de marca (/marcas):** confirmar, marca por marca, "distribuidor autorizado" e "um dos principais distribuidores do Brasil" (Lightera, Ubiquiti, TP-Link, Motorola, Control iD, Brother e Hikvision).
 - **Hikvision:** ainda não há produtos Hikvision no catálogo; a página da marca e o slide do topo levam para orçamento pelo WhatsApp.
+- **Fotos do topo da Home:** a da cidade veio do site atual da Qualilan (confirmar se é própria ou licenciada); as 4 de marca (public/hero) são do Unsplash, licença livre, só para a demonstração: Unsplash photo-1505811210036, photo-1527646736858, photo-1776549821469 e photo-1498084393753.
