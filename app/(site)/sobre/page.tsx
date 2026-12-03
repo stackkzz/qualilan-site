@@ -202,9 +202,9 @@ export default function AboutPage() {
                 ]}
                 sizes="(min-width: 1024px) 760px, 100vw"
                 imageClassName="object-cover object-[50%_30%]"
-                className="absolute! inset-0 -z-20"
+                overlay="bg-gradient-to-t from-marinho via-marinho/60 to-marinho/0"
+                className="absolute! inset-0 -z-10"
               />
-              <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-marinho via-marinho/60 to-marinho/0" />
               <p className="text-sm font-semibold text-amarelo">Evento, novembro de 2026</p>
               <h3 className="mt-2 text-2xl font-bold">Next Business Bauru</h3>
               <p className="mt-2 max-w-lg text-white/80">

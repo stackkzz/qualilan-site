@@ -129,8 +129,8 @@ export const brands: Brand[] = [
     name: "Brother",
     catalogBrand: "Brother",
     logo: "/ref/logos/brother.png",
-    logoW: 121,
-    logoH: 46,
+    logoW: 836,
+    logoH: 184,
     tagline: "Rotuladores eletrônicos P-touch e fitas para identificação de rede.",
     history: [
       "Com mais de um século de história no Japão, a Brother é referência mundial em impressão e identificação. Os rotuladores eletrônicos P-touch são padrão em instalações de rede, elétricas e de telecom.",

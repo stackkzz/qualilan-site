@@ -79,8 +79,9 @@ async function BrandPageContent({
             / <span className="text-marinho/80">Marcas</span> / <span className="text-profundo">{b.name}</span>
           </nav>
           <div className="mt-8 grid items-center gap-8 md:grid-cols-[auto_1fr_auto]">
-            <div className="grid h-28 w-56 place-items-center rounded-2xl border border-profundo/10 px-8">
-              <Image src={b.logo} alt={`Logo ${b.name}`} width={b.logoW} height={b.logoH} className="h-auto max-h-14 w-full object-contain" preload />
+            {/* Logo no tamanho próximo do arquivo original: maior que isso, as logos em PNG pequeno borram */}
+            <div className="grid h-24 w-52 place-items-center rounded-2xl border border-profundo/10 px-7">
+              <Image src={b.logo} alt={`Logo ${b.name}`} width={b.logoW} height={b.logoH} quality={90} className="h-auto max-h-11 w-auto max-w-full object-contain" preload />
             </div>
             <div>
               <h1 className="text-3xl font-bold tracking-tight text-profundo md:text-4xl">

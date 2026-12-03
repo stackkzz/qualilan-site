@@ -504,10 +504,12 @@ export default function Home() {
 }
 
 // Fotos de fundo do topo. Cada marca pedida (Lightera, Hikvision, Ubiquiti, TP-Link) entra com a sua foto.
-// shortcut: Hikvision e TP-Link entram quando houver foto própria para cada uma.
+// shortcut: TP-Link entra quando houver foto própria (da Qualilan ou gerada no mesmo estilo).
 const heroSlides = [
   { src: cityNight },
   { src: "/projetos/laserway-fibra.jpg", brand: getBrand("lightera")! },
+  // Foto da própria Qualilan: palco do Next Business Bauru, com a Hikvision no telão.
+  { src: "/ref/instagram/next-business-palestra.jpg", brand: getBrand("hikvision")! },
   { src: "/projetos/itmax-data-center.jpg", brand: getBrand("ubiquiti")! },
 ];
 

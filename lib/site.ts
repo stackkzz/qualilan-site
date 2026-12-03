@@ -88,7 +88,7 @@ export const partners = [
   { name: "TP-Link", logo: "/ref/logos/tp-link.png", w: 105, h: 40 },
   { name: "Motorola", logo: "/ref/logos/motorola.png", w: 147, h: 52 },
   { name: "Control iD", logo: "/ref/logos/controlid.png", w: 132, h: 23 },
-  { name: "Brother", logo: "/ref/logos/brother.png", w: 121, h: 46 },
+  { name: "Brother", logo: "/ref/logos/brother.png", w: 836, h: 184 },
   { name: "Hikvision", logo: "/ref/logos/hikvision.png", w: 723, h: 92 },
   { name: "Multiway", logo: "/ref/logos/multiway.png", w: 199, h: 28 },
   { name: "Dutotec", logo: "/ref/logos/dutotec.png", w: 146, h: 28 },

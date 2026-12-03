@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { FiberLines } from "@/components/fiber-lines";
 import { PostCard } from "@/components/post-card";
 import { getPosts } from "@/lib/blog";
 
@@ -15,7 +14,6 @@ export default async function BlogPage() {
     <main className="bg-offwhite">
       <section className="relative isolate overflow-hidden bg-profundo text-white">
         <div aria-hidden className="tech-grid absolute inset-0 -z-10" />
-        <FiberLines className="-z-10" />
         <div className="mx-auto max-w-6xl px-5 py-16 md:py-24">
           <h1 className="hero-title max-w-2xl text-[2.5rem] font-bold leading-[1.05] tracking-[-0.03em] md:text-[3.5rem]">
             Blog da Qualilan
