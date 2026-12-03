@@ -264,7 +264,10 @@ export default function AboutPage() {
       {/* Sustentabilidade */}
       <section className="relative isolate overflow-hidden bg-profundo py-20 text-white md:py-28">
         <div aria-hidden className="tech-grid absolute inset-0 -z-10" />
-        <FiberLines tone="green" className="-z-10" />
+        {/* Fios só na metade de baixo: passam atrás dos cards e nunca pelo título e subtítulo */}
+        <div aria-hidden className="absolute inset-x-0 bottom-0 top-1/2 -z-10">
+          <FiberLines tone="green" />
+        </div>
         <div className="mx-auto max-w-6xl px-5">
           <div className="reveal-title max-w-2xl">
             <span className="grid size-14 place-items-center rounded-2xl bg-[#7DDB8E]/15 text-[#7DDB8E] ring-1 ring-[#7DDB8E]/30">

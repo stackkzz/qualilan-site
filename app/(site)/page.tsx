@@ -6,7 +6,7 @@ import {
 import Link from "next/link";
 import { BlogTeaser } from "@/components/blog-teaser";
 import { brandPageFor, getBrand } from "@/lib/brands";
-import { HeroCarousel } from "@/components/hero-carousel";
+import { HeroBackdrop } from "@/components/hero-backdrop";
 import { getProducts, listedCategories } from "@/lib/catalog";
 import { IconTile } from "@/components/icon-tile";
 import { NetworkMap } from "@/components/network-map";
@@ -78,121 +78,66 @@ export default function Home() {
     <main className="overflow-x-clip">
       {/* Hero: foto de cidade com trilhas de luz e a camada azul pedida no manual da marca. */}
       <section className="relative overflow-hidden bg-profundo text-white">
-        <div
-          aria-hidden
-          className="parallax absolute inset-x-0 -top-[15%] h-[130%]"
-        >
-          <Image
-            src={cityNight}
-            alt=""
-            fill
-            preload
-            placeholder="blur"
-            sizes="100vw"
-            className="hero-photo object-cover object-right"
-          />
-        </div>
-        <div
-          aria-hidden
-          className="absolute inset-0 bg-gradient-to-r from-profundo via-profundo/90 to-profundo/45"
-        />
-        <div className="relative mx-auto max-w-6xl px-5 pb-16 pt-16 md:pb-24 md:pt-24">
-          <HeroCarousel labels={["Catálogo", ...heroBrands.map((h) => h.name)]}>
-            <div>
-            <h1 className="hero-title max-w-2xl text-[2.5rem] font-bold leading-[1.05] tracking-[-0.03em] md:text-[4rem]">
-              Infraestrutura inteligente para a sua empresa.
-            </h1>
-            <p
-              style={{ "--i": 1 } as React.CSSProperties}
-              className="hero-in mt-6 max-w-xl text-lg leading-relaxed text-white/75"
-            >
-              Infraestrutura de rede, segurança eletrônica e conectividade das
-              marcas líderes, para empresas de todos os portes.
-            </p>
+        <HeroBackdrop slides={heroSlides} />
+        <div className="relative mx-auto max-w-6xl px-5 pb-28 pt-16 md:pb-36 md:pt-24">
+          <h1 className="hero-title max-w-2xl text-[2.5rem] font-bold leading-[1.05] tracking-[-0.03em] md:text-[4rem]">
+            Infraestrutura inteligente para a sua empresa.
+          </h1>
+          <p
+            style={{ "--i": 1 } as React.CSSProperties}
+            className="hero-in mt-6 max-w-xl text-lg leading-relaxed text-white/75"
+          >
+            Infraestrutura de rede, segurança eletrônica e conectividade das
+            marcas líderes, para empresas de todos os portes.
+          </p>
 
-            <form
-              id="hero-search"
-              action="/catalogo"
-              role="search"
-              style={{ "--i": 2 } as React.CSSProperties}
-              className="hero-in mt-10 max-w-xl"
-            >
-              <label htmlFor="q" className="sr-only">
-                Buscar no catálogo
-              </label>
-              <div className="flex items-center rounded-xl bg-white p-1.5 pl-4 text-marinho shadow-[0_24px_60px_-24px_rgba(0,0,26,0.7)] transition-shadow focus-within:ring-4 focus-within:ring-laranja/40">
-                <span className="icon text-marinho/40">search</span>
-                <input
-                  id="q"
-                  name="q"
-                  type="search"
-                  placeholder="Nome, marca ou código"
-                  className="min-w-0 flex-1 bg-transparent px-2.5 py-3 text-base outline-none placeholder:text-marinho/40 sm:px-3"
-                />
-                {/* No celular o botão vira só a seta, para o texto de exemplo caber inteiro */}
-                <button
-                  type="submit"
-                  aria-label="Buscar"
-                  className="grid place-items-center rounded-lg bg-profundo px-3.5 py-3 text-sm font-semibold text-white transition-colors hover:bg-royal sm:px-6"
-                >
-                  <span className="icon text-xl! sm:hidden">arrow_forward</span>
-                  <span className="hidden sm:inline">Buscar</span>
-                </button>
-              </div>
-            </form>
+          <form
+            id="hero-search"
+            action="/catalogo"
+            role="search"
+            style={{ "--i": 2 } as React.CSSProperties}
+            className="hero-in mt-10 max-w-xl"
+          >
+            <label htmlFor="q" className="sr-only">
+              Buscar no catálogo
+            </label>
+            <div className="flex items-center rounded-xl bg-white p-1.5 pl-4 text-marinho shadow-[0_24px_60px_-24px_rgba(0,0,26,0.7)] transition-shadow focus-within:ring-4 focus-within:ring-laranja/40">
+              <span className="icon text-marinho/40">search</span>
+              <input
+                id="q"
+                name="q"
+                type="search"
+                placeholder="Nome, marca ou código"
+                className="min-w-0 flex-1 bg-transparent px-2.5 py-3 text-base outline-none placeholder:text-marinho/40 sm:px-3"
+              />
+              {/* No celular o botão vira só a seta, para o texto de exemplo caber inteiro */}
+              <button
+                type="submit"
+                aria-label="Buscar"
+                className="grid place-items-center rounded-lg bg-profundo px-3.5 py-3 text-sm font-semibold text-white transition-colors hover:bg-royal sm:px-6"
+              >
+                <span className="icon text-xl! sm:hidden">arrow_forward</span>
+                <span className="hidden sm:inline">Buscar</span>
+              </button>
+            </div>
+          </form>
 
-            {/* Mais procurados em pílulas: área de toque confortável no celular */}
-            <div
-              style={{ "--i": 3 } as React.CSSProperties}
-              className="hero-in mt-5 flex flex-wrap items-center gap-2 text-sm text-white/60"
-            >
-              <span className="mr-1">Mais procurados:</span>
-              {categories.slice(0, 5).map((c) => (
-                <Link
-                  key={c.slug}
-                  href={`/catalogo/${c.slug}`}
-                  className="rounded-full border border-white/20 px-3 py-1.5 text-white/85 transition-colors hover:border-white/50 hover:text-white"
-                >
-                  {c.name}
-                </Link>
-              ))}
-            </div>
-            </div>
-            {heroBrands.map((h) => (
-              <div key={h.slug} className="max-w-2xl">
-                <div className="flex flex-wrap items-center gap-3">
-                  <span className="grid h-14 place-items-center rounded-xl bg-white px-5">
-                    <Image src={h.logo} alt={h.name} width={h.logoW} height={h.logoH} className="h-7 w-auto max-w-40 object-contain" />
-                  </span>
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-laranja px-3 py-1 text-xs font-semibold text-profundo">
-                    <span aria-hidden className="icon text-base!">
-                      verified
-                    </span>
-                    Distribuidor autorizado
-                  </span>
-                </div>
-                <h2 className="mt-6 text-[2.25rem] font-bold leading-[1.08] tracking-[-0.03em] md:text-[3.25rem]">{h.title}</h2>
-                <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/75">{h.text}</p>
-                <div className="mt-8 flex flex-wrap gap-3">
-                  <Link
-                    href={`/marcas/${h.slug}`}
-                    className="inline-flex items-center gap-2 rounded-lg bg-white px-6 py-3.5 font-semibold text-profundo transition-colors hover:bg-amarelo"
-                  >
-                    Conheça a linha {h.name}
-                  </Link>
-                  <a
-                    href={whatsappLink(`Olá, Qualilan! Gostaria de um orçamento de produtos ${h.name}.`)}
-                    target="_blank"
-                    rel="noopener"
-                    className="inline-flex items-center gap-2 rounded-lg border border-white/30 px-6 py-3.5 font-semibold text-white transition-colors hover:bg-white/10"
-                  >
-                    <WhatsAppIcon className="size-5" />
-                    Pedir orçamento
-                  </a>
-                </div>
-              </div>
+          {/* Mais procurados em pílulas: área de toque confortável no celular */}
+          <div
+            style={{ "--i": 3 } as React.CSSProperties}
+            className="hero-in mt-5 flex flex-wrap items-center gap-2 text-sm text-white/60"
+          >
+            <span className="mr-1">Mais procurados:</span>
+            {categories.slice(0, 5).map((c) => (
+              <Link
+                key={c.slug}
+                href={`/catalogo/${c.slug}`}
+                className="rounded-full border border-white/20 px-3 py-1.5 text-white/85 transition-colors hover:border-white/50 hover:text-white"
+              >
+                {c.name}
+              </Link>
             ))}
-          </HeroCarousel>
+          </div>
         </div>
       </section>
 
@@ -236,7 +181,11 @@ export default function Home() {
                         <Link
                           href={`/marcas/${page.slug}`}
                           tabIndex={copy ? -1 : undefined}
-                          aria-label={copy ? undefined : `Produtos e soluções ${page.name}`}
+                          aria-label={
+                            copy
+                              ? undefined
+                              : `Produtos e soluções ${page.name}`
+                          }
                           className="block opacity-80 transition-opacity hover:opacity-100"
                         >
                           {logo}
@@ -304,10 +253,7 @@ export default function Home() {
                   className="flex gap-5 lg:flex-col lg:items-center lg:text-center"
                 >
                   <span className="grid size-16 shrink-0 place-items-center rounded-full bg-[#1A2056] text-amarelo ring-1 ring-white/15">
-                    <span
-                      aria-hidden
-                      className="icon text-[1.75rem]!"
-                    >
+                    <span aria-hidden className="icon text-[1.75rem]!">
                       {d.icon}
                     </span>
                   </span>
@@ -557,15 +503,13 @@ export default function Home() {
   );
 }
 
-// Slides de marca do carrossel do topo (pedido da Qualilan: Lightera, Hikvision, Ubiquiti e TP-Link).
-const heroBrands = (
-  [
-    { slug: "lightera", title: "Lightera, a nova Furukawa, com pronta entrega.", text: "Cabeamento Gigalan e Multilan, fibra óptica e a rede óptica LaserWay, com estoque em SP e MG." },
-    { slug: "hikvision", title: "Hikvision para projetos de segurança completos.", text: "Câmeras com inteligência artificial, gravadores NVR e controle de acesso, com apoio técnico no projeto." },
-    { slug: "ubiquiti", title: "Ubiquiti UniFi: Wi-Fi corporativo sem mensalidade.", text: "Access points Wi-Fi 6, rádios airMAX e gerenciamento centralizado da rede." },
-    { slug: "tp-link", title: "TP-Link Omada para a rede da sua empresa.", text: "Switches gerenciáveis e PoE, roteadores VPN e controle centralizado com pronta entrega." },
-  ] as const
-).map((h) => ({ ...h, ...getBrand(h.slug)! }));
+// Fotos de fundo do topo. Cada marca pedida (Lightera, Hikvision, Ubiquiti, TP-Link) entra com a sua foto.
+// shortcut: Hikvision e TP-Link entram quando houver foto própria para cada uma.
+const heroSlides = [
+  { src: cityNight },
+  { src: "/projetos/laserway-fibra.jpg", brand: getBrand("lightera")! },
+  { src: "/projetos/itmax-data-center.jpg", brand: getBrand("ubiquiti")! },
+];
 
 // Só categorias com produto; o título usa a contagem real do catálogo (arredondada para baixo).
 async function CategoriesSection() {
