@@ -448,7 +448,7 @@ export default function Home() {
       <BlogTeaser />
 
       {/* Chamada final: fundo de grade sem fios (pedido da Qualilan); o destaque é o fio verde em volta do WhatsApp */}
-      <section className="relative isolate overflow-hidden bg-profundo py-20 text-white md:py-28">
+      <section data-wa-calm className="relative isolate overflow-hidden bg-profundo py-20 text-white md:py-28">
         <div aria-hidden className="tech-grid absolute inset-0 -z-10" />
         <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 md:grid-cols-[1.2fr_0.8fr]">
           <div className="reveal-title max-w-xl">

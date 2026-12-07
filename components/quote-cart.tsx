@@ -363,15 +363,21 @@ export function QuoteCartButton() {
 // Botão flutuante do WhatsApp. Com itens na lista, abre a lista (onde fica o envio); vazio, abre a conversa direto.
 function FloatingQuoteButton() {
   const { count, open } = useQuote();
-  // Anéis pulsando só durante a navegação: perto do fim da página (última seção antes do rodapé) ele para e fica só o neon.
-  // A margem de baixo do observador é uma tela inteira, então o rodapé "aparece" quando a última seção está na tela.
+  // Os anéis param só enquanto a seção marcada com data-wa-calm (chamada final da Home, onde o botão
+  // "Solicitar orçamento" já tem o fio verde) está no meio da tela; no resto do site continuam.
   const [calm, setCalm] = useState(false);
   useEffect(() => {
-    const footer = document.querySelector("footer");
-    if (!footer) return;
-    const io = new IntersectionObserver(([e]) => setCalm(e.isIntersecting), { rootMargin: "0px 0px 100% 0px" });
-    io.observe(footer);
-    return () => io.disconnect();
+    const check = () => {
+      const r = document.querySelector("[data-wa-calm]")?.getBoundingClientRect();
+      setCalm(!!r && r.top < innerHeight * 0.6 && r.bottom > innerHeight * 0.4);
+    };
+    check();
+    addEventListener("scroll", check, { passive: true });
+    addEventListener("resize", check);
+    return () => {
+      removeEventListener("scroll", check);
+      removeEventListener("resize", check);
+    };
   }, []);
   const cls =
     "quote-float float-in fixed bottom-4 right-4 z-30 grid size-12 place-items-center md:bottom-5 md:right-5 md:size-14 rounded-full bg-[#25D366] text-white shadow-[0_16px_32px_-10px_rgba(18,140,126,0.7)] transition-transform hover:scale-105";
