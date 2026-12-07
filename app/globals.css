@@ -516,6 +516,49 @@ input[type="search"]::-webkit-search-cancel-button {
   color: rgb(0 0 26 / 0.5);
 }
 
+/* Botão flutuante do WhatsApp (pedido da Qualilan, em teste): anel neon verde girando em volta
+   e um pulso que chama a atenção. Perto do fim da página (data-calm) o pulso para e fica só o neon.
+   Sem movimento para quem pede menos animação: fica o anel parado. */
+.quote-float::before,
+.quote-float::after {
+  content: "";
+  position: absolute;
+  border-radius: 999px;
+  pointer-events: none;
+}
+.quote-float::before {
+  inset: -5px;
+  padding: 3px;
+  background: conic-gradient(
+    from var(--wa-a),
+    rgb(37 211 102 / 0.15) 0deg 200deg,
+    #25d366 290deg,
+    #d9ffe6 340deg,
+    rgb(37 211 102 / 0.15) 360deg
+  );
+  /* só o anel: recorta o miolo */
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  filter: drop-shadow(0 0 6px rgb(37 211 102 / 0.8));
+}
+.quote-float::after {
+  inset: 0;
+  z-index: -1;
+  background: #25d366;
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .quote-float::before {
+    animation: wa-run 3.2s linear infinite;
+  }
+  .quote-float:not([data-calm])::after {
+    animation: wa-pulse 1.8s ease-out infinite;
+  }
+}
+@keyframes wa-pulse {
+  0% { transform: scale(1); opacity: 0.55; }
+  100% { transform: scale(1.8); opacity: 0; }
+}
+
 /* Com a lista de orçamento aberta, o botão flutuante some para não cobrir a gaveta. */
 body:has(dialog[open]) .quote-float {
   display: none;
