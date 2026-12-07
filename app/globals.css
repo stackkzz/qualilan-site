@@ -522,8 +522,8 @@ input[type="search"]::-webkit-search-cancel-button {
 .quote-float::before {
   content: "";
   position: absolute;
-  inset: -5px;
-  padding: 3px;
+  inset: -4px;
+  padding: 1.5px;
   border-radius: 999px;
   pointer-events: none;
   background: conic-gradient(
@@ -535,7 +535,7 @@ input[type="search"]::-webkit-search-cancel-button {
   );
   /* só o anel: recorta o miolo */
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-  filter: drop-shadow(0 0 6px rgb(37 211 102 / 0.8));
+  filter: drop-shadow(0 0 4px rgb(37 211 102 / 0.7));
 }
 /* Anéis de sinal saindo do botão (mesmo efeito do símbolo Q da chamada final, em escala menor). */
 .wa-rings,
@@ -549,7 +549,7 @@ input[type="search"]::-webkit-search-cancel-button {
   z-index: -1;
 }
 .wa-rings i {
-  border: 2px solid rgb(37 211 102 / 0.7);
+  border: 1px solid rgb(37 211 102 / 0.8);
   opacity: 0;
 }
 @media (prefers-reduced-motion: no-preference) {
