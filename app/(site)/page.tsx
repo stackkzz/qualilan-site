@@ -510,7 +510,7 @@ export default function Home() {
 const heroSlides = [
   { src: cityNight },
   { src: "/hero/lightera.jpg", brand: getBrand("lightera")! },
-  { src: "/hero/hikvision.jpg", brand: getBrand("hikvision")! },
+  { src: "/hero/hikvision-camera.jpg", brand: getBrand("hikvision")! },
   { src: "/hero/ubiquiti.jpg", brand: getBrand("ubiquiti")! },
   { src: "/hero/tp-link.jpg", brand: getBrand("tp-link")! },
 ];
