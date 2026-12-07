@@ -363,7 +363,7 @@ export function QuoteCartButton() {
 // Botão flutuante do WhatsApp. Com itens na lista, abre a lista (onde fica o envio); vazio, abre a conversa direto.
 function FloatingQuoteButton() {
   const { count, open } = useQuote();
-  // Pulso só durante a navegação: perto do fim da página (última seção antes do rodapé) ele para e fica só o neon.
+  // Anéis pulsando só durante a navegação: perto do fim da página (última seção antes do rodapé) ele para e fica só o neon.
   // A margem de baixo do observador é uma tela inteira, então o rodapé "aparece" quando a última seção está na tela.
   const [calm, setCalm] = useState(false);
   useEffect(() => {
@@ -385,6 +385,12 @@ function FloatingQuoteButton() {
         data-calm={calm || undefined}
         className={cls}
       >
+        {/* Anéis que se expandem para fora, como os do símbolo Q da chamada final */}
+        <span aria-hidden className="wa-rings">
+          <i />
+          <i />
+          <i />
+        </span>
         <WhatsAppIcon className="size-8" />
       </a>
     );
@@ -397,6 +403,12 @@ function FloatingQuoteButton() {
       data-calm={calm || undefined}
       className={cls}
     >
+      {/* Anéis que se expandem para fora, como os do símbolo Q da chamada final */}
+      <span aria-hidden className="wa-rings">
+        <i />
+        <i />
+        <i />
+      </span>
       <WhatsAppIcon className="size-8" />
       <span
         key={count}
