@@ -79,7 +79,41 @@ export default function Home() {
       {/* Topo: banner com foto e texto por slide; a busca fica na barra fixa do cabeçalho. */}
       <section className="relative bg-profundo text-white">
         <h1 className="sr-only">Qualilan: infraestrutura de rede, segurança eletrônica e conectividade para empresas</h1>
-        <HeroBackdrop slides={heroSlides}>
+        <HeroBackdrop
+          slides={heroSlides}
+          search={
+            <form
+              id="hero-search"
+              action="/catalogo"
+              role="search"
+              style={{ "--i": 2 } as React.CSSProperties}
+              className="hero-in mt-9 max-w-xl"
+            >
+              <label htmlFor="q" className="sr-only">
+                Buscar no catálogo
+              </label>
+              <div className="flex items-center rounded-xl bg-white p-1.5 pl-4 text-marinho shadow-[0_24px_60px_-24px_rgba(0,0,26,0.7)] transition-shadow focus-within:ring-4 focus-within:ring-laranja/40">
+                <span className="icon text-marinho/40">search</span>
+                <input
+                  id="q"
+                  name="q"
+                  type="search"
+                  placeholder="Nome, marca ou código"
+                  className="min-w-0 flex-1 bg-transparent px-2.5 py-3 text-base outline-none placeholder:text-marinho/40 sm:px-3"
+                />
+                {/* No celular o botão vira só a seta, para o texto de exemplo caber inteiro */}
+                <button
+                  type="submit"
+                  aria-label="Buscar"
+                  className="grid place-items-center rounded-lg bg-profundo px-3.5 py-3 text-sm font-semibold text-white transition-colors hover:bg-royal sm:px-6"
+                >
+                  <span className="icon text-xl! sm:hidden">arrow_forward</span>
+                  <span className="hidden sm:inline">Buscar</span>
+                </button>
+              </div>
+            </form>
+          }
+        >
           <div className="flex min-w-0 flex-wrap items-center gap-2 text-sm text-white/75">
             <span className="mr-1">Mais procurados:</span>
             {categories.slice(0, 5).map((c) => (
@@ -457,9 +491,10 @@ export default function Home() {
   );
 }
 
-// Banners do topo: foto + texto (o texto é HTML, ver HeroBackdrop). As fotos de produto das marcas foram geradas
-// por IA (Higgsfield, GPT Image) no mesmo padrão: produto à direita, lado esquerdo vazio em azul profundo.
-// shortcut: produtos genéricos, sem logo; trocar por fotos oficiais dos fabricantes se a Qualilan tiver.
+// Banners do topo: foto + texto (o texto é HTML, ver HeroBackdrop). Cada marca mostra um produto real do mix:
+// a foto oficial (loja da Qualilan; a câmera Hikvision veio da arte enviada pela Qualilan) foi levada por IA
+// (Higgsfield, GPT Image) para o mesmo cenário: produto à direita, lado esquerdo vazio em azul profundo.
+// Lightera: patch panel Gigalan Cat.6 24p. Hikvision: speed dome PTZ dupla lente. Ubiquiti: UniFi U6 Pro. TP-Link: TL-SG2428P.
 const heroSlides = [
   {
     src: cityNight,
@@ -467,25 +502,25 @@ const heroSlides = [
     text: "Infraestrutura de rede, segurança eletrônica e conectividade das marcas líderes, para empresas de todos os portes.",
   },
   {
-    src: "/hero/lightera-produto.jpg",
-    title: "Fibra óptica do backbone à última milha.",
-    text: "Cabos, conectores e cabeamento estruturado Lightera, a antiga Furukawa. A Qualilan é distribuidor autorizado.",
+    src: "/hero/lightera-original.jpg",
+    title: "Cabeamento estruturado de ponta a ponta.",
+    text: "Patch panels, cabos e fibra óptica Lightera, a antiga Furukawa. A Qualilan é distribuidor autorizado.",
     brand: getBrand("lightera")!,
   },
   {
-    src: "/hero/hikvision-produto.jpg",
+    src: "/hero/hikvision-original.jpg",
     title: "CFTV de alta performance.",
     text: "Câmeras IP, speed domes PTZ e gravadores Hikvision para monitorar do comércio à indústria.",
     brand: getBrand("hikvision")!,
   },
   {
-    src: "/hero/ubiquiti-produto.jpg",
+    src: "/hero/ubiquiti-original.jpg",
     title: "Wi-Fi corporativo que cobre o prédio inteiro.",
-    text: "Access points, switches e rádios UniFi e airMAX para empresas e provedores.",
+    text: "Access points UniFi Wi-Fi 6, switches e rádios Ubiquiti para empresas e provedores.",
     brand: getBrand("ubiquiti")!,
   },
   {
-    src: "/hero/tp-link-produto.jpg",
+    src: "/hero/tp-link-original.jpg",
     title: "Switches para redes que não param.",
     text: "Switches gerenciáveis, roteadores e soluções Omada TP-Link para redes empresariais.",
     brand: getBrand("tp-link")!,

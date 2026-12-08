@@ -204,10 +204,28 @@ export function NavLink({ href, label, mobile }: { href: string; label: string; 
   );
 }
 
-// Lupa do celular e do tablet: leva à busca do catálogo (no computador a busca fica aberta no cabeçalho).
+// Lupa do celular: na Home, some enquanto a busca grande do topo está na tela (evita duas buscas juntas).
 export function MobileSearchButton({ className }: { className: string }) {
+  const pathname = usePathname();
+  const [hidden, setHidden] = useState(false);
+  useEffect(() => {
+    if (pathname !== "/") return;
+    const io = new IntersectionObserver(([e]) => setHidden(e.isIntersecting));
+    // O cabeçalho pode hidratar antes do topo da Home chegar: espera a busca aparecer no DOM.
+    const watch = () => {
+      const hero = document.getElementById("hero-search");
+      if (hero) io.observe(hero);
+      return !!hero;
+    };
+    const mo = watch() ? null : new MutationObserver(() => watch() && mo?.disconnect());
+    mo?.observe(document.body, { childList: true, subtree: true });
+    return () => {
+      io.disconnect();
+      mo?.disconnect();
+    };
+  }, [pathname]);
   return (
-    <Link href="/catalogo#busca" aria-label="Buscar no catálogo" className={`${className} grid lg:hidden`}>
+    <Link href="/catalogo#busca" aria-label="Buscar no catálogo" className={`${className} ${hidden && pathname === "/" ? "hidden" : "grid"} lg:hidden`}>
       <span aria-hidden className="icon">
         search
       </span>
