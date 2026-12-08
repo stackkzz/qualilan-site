@@ -24,7 +24,7 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
-  // suppressHydrationWarning: o script do banner da Home grava --hz no style do <html> antes da hidratação
+  // suppressHydrationWarning: o script do banner da Home grava --hf no style do <html> antes da hidratação
   return (
     <html lang="pt-BR" className={`${inter.variable} antialiased`} suppressHydrationWarning>
       <head>

@@ -3,7 +3,7 @@
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import { useEffect, useState, type ReactNode } from "react";
-import { heroZoom } from "@/lib/hero-zoom";
+import { heroFit } from "@/lib/hero-fit";
 
 export type BackdropSlide = {
   // Foto do slide. O 1º slide com foto e sem marca é a cidade (fundo do banner); os de marca trazem o produto.
@@ -44,7 +44,7 @@ export function HeroBackdrop({
   const [paused, setPaused] = useState(false);
 
   useEffect(() => {
-    const fit = () => document.documentElement.style.setProperty("--hz", heroZoom(innerWidth, innerHeight));
+    const fit = () => document.documentElement.style.setProperty("--hf", heroFit(innerWidth, innerHeight));
     fit();
     addEventListener("resize", fit);
     return () => removeEventListener("resize", fit);
@@ -102,7 +102,7 @@ export function HeroBackdrop({
           s.art ? (
             <div
               key={i}
-              className={`absolute left-1/2 top-1/2 w-[20rem] -translate-x-1/2 -translate-y-1/2 transition-opacity duration-500 xl:left-[80%] xl:top-[48%] xl:w-[calc(22rem*var(--hz,1))] ${i === active ? "opacity-100" : "opacity-0"}`}
+              className={`absolute left-1/2 top-1/2 w-[20rem] -translate-x-1/2 -translate-y-1/2 transition-opacity duration-500 xl:left-[80%] xl:top-[48%] xl:w-[calc(18rem+4rem*var(--hf,1))] ${i === active ? "opacity-100" : "opacity-0"}`}
             >
               {s.art}
             </div>
@@ -146,36 +146,36 @@ export function HeroBackdrop({
         className={`pointer-events-none absolute right-5 top-5 hidden h-auto w-10 transition-opacity duration-500 md:block ${slides[active]?.art ? "opacity-0" : "opacity-90"}`}
       />
 
-      {/* Computador: tudo escala junto pela altura da tela (--hz, ver lib/hero-zoom.ts). */}
-      <div className="relative mx-auto max-w-6xl px-5 pb-14 pt-6 md:pb-16 xl:pt-20 xl:[zoom:var(--hz,1)]">
+      {/* Computador: espaços, título e ícones vão do mínimo ao cheio conforme a altura da tela (--hf, ver lib/hero-fit.ts). */}
+      <div className="relative mx-auto max-w-6xl px-5 pb-14 pt-6 md:pb-16 xl:pb-[calc(1.5rem+2.5rem*var(--hf,1))] xl:pt-[calc(1.75rem+3.25rem*var(--hf,1))]">
         {/* Texto do slide: todos na mesma célula da grade (a altura não pula na troca), só o ativo aparece. */}
-        <div className="grid xl:min-h-[25rem]">
+        <div className="grid xl:min-h-[calc(18rem+7rem*var(--hf,1))]">
           {slides.map((s, i) => (
             <div
               key={i}
               aria-hidden={i !== active}
               className={`col-start-1 row-start-1 max-w-xl transition-opacity duration-300 ${i === city ? "lg:max-w-2xl" : "xl:max-w-[min(36rem,calc(50vw-6rem))]"} ${i === active ? "opacity-100" : "invisible opacity-0"}`}
             >
-              <p className={`text-[2.3rem] font-bold leading-[1.05] tracking-[-0.03em] md:text-[3.25rem] ${i === 0 ? "hero-title" : ""}`}>
+              <p className={`text-[2.3rem] font-bold leading-[1.05] tracking-[-0.03em] md:text-[3.25rem] xl:text-[calc(2.6rem+0.65rem*var(--hf,1))] ${i === 0 ? "hero-title" : ""}`}>
                 {s.title}
               </p>
               <p
-                className={`mt-4 text-lg leading-relaxed text-white/75 ${i === 0 ? "hero-in" : ""}`}
+                className={`mt-4 text-lg leading-relaxed xl:mt-[calc(0.5rem+0.5rem*var(--hf,1))] xl:text-[calc(1rem+0.125rem*var(--hf,1))] text-white/75 ${i === 0 ? "hero-in" : ""}`}
                 style={{ "--i": 1 } as React.CSSProperties}
               >
                 {s.text}
               </p>
               {s.points && (
               <ul
-                className={`mt-6 flex flex-col gap-3.5 text-[15px] text-white/90 ${i === 0 ? "hero-in" : ""}`}
+                className={`mt-6 flex flex-col gap-3.5 text-[15px] xl:mt-[calc(0.75rem+0.75rem*var(--hf,1))] xl:gap-[calc(0.375rem+0.5rem*var(--hf,1))] text-white/90 ${i === 0 ? "hero-in" : ""}`}
                 style={{ "--i": 2 } as React.CSSProperties}
               >
                 {s.points.map((p) => (
                   <li key={p.label} className="flex items-center gap-3.5">
                     {/* Selo nítido: círculo azul sólido, aro celeste fino e ícone de traço fino sem
                         desfoque (o brilho fica só num halo discreto do círculo). */}
-                    <span aria-hidden className="grid size-11 shrink-0 place-items-center rounded-full border-[1.5px] border-[#8fbaff] bg-profundo shadow-[0_0_12px_rgb(61_123_255/0.45)]">
-                      <span className="icon text-[24px]! font-extralight! text-[#dbe8ff] [text-shadow:0_0_2px_#8fbaff,0_0_6px_rgb(61_123_255/0.9)]">{p.icon}</span>
+                    <span aria-hidden className="grid size-11 shrink-0 xl:size-[calc(2.25rem+0.5rem*var(--hf,1))] place-items-center rounded-full border-[1.5px] border-[#8fbaff] bg-profundo shadow-[0_0_12px_rgb(61_123_255/0.45)]">
+                      <span className="icon text-[24px]! font-extralight! xl:text-[calc(1.125rem+0.375rem*var(--hf,1))]! text-[#dbe8ff] [text-shadow:0_0_2px_#8fbaff,0_0_6px_rgb(61_123_255/0.9)]">{p.icon}</span>
                     </span>
                     <span>
                       {p.strong && <strong className="font-bold text-white">{p.strong} </strong>}
@@ -186,7 +186,7 @@ export function HeroBackdrop({
               </ul>
               )}
               {s.actions && (
-                <div className={`mt-7 flex flex-wrap items-center gap-3 ${i === 0 ? "hero-in" : ""}`} style={{ "--i": 2 } as React.CSSProperties}>
+                <div className={`mt-7 flex flex-wrap items-center gap-3 xl:mt-[calc(1rem+0.75rem*var(--hf,1))] ${i === 0 ? "hero-in" : ""}`} style={{ "--i": 2 } as React.CSSProperties}>
                   {s.actions}
                 </div>
               )}
@@ -197,7 +197,7 @@ export function HeroBackdrop({
         {search}
 
         {/* "Mais procurados" colado na busca; à direita, o selo da marca do slide e as bolinhas. */}
-        <div className="mt-5 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+        <div className="mt-5 flex flex-col gap-4 xl:mt-[calc(0.75rem+0.5rem*var(--hf,1))] lg:flex-row lg:items-center lg:justify-between">
           {children}
           {slides.length > 1 && (
             <div className="flex shrink-0 items-center gap-3">
