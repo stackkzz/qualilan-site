@@ -87,7 +87,7 @@ export default function Home() {
               action="/catalogo"
               role="search"
               style={{ "--i": 2 } as React.CSSProperties}
-              className="hero-in mt-8 max-w-xl"
+              className="hero-in mt-8 max-w-xl xl:max-w-lg"
             >
               <label htmlFor="q" className="sr-only">
                 Buscar no catálogo
@@ -493,8 +493,8 @@ export default function Home() {
 
 // Banners do topo: foto + texto (o texto é HTML, ver HeroBackdrop). Cada marca mostra um produto real do mix:
 // a foto oficial (loja da Qualilan; a câmera Hikvision veio da arte enviada pela Qualilan) foi levada por IA
-// (Higgsfield, GPT Image) para o mesmo cenário: produto à direita, lado esquerdo vazio em azul profundo.
-// Lightera: patch panel Gigalan Cat.6 24p. Hikvision: speed dome PTZ dupla lente. Ubiquiti: UniFi U6 Pro. TP-Link: TL-SG2428P.
+// (Higgsfield, GPT Image) para o mesmo cenário noturno: produto grande à direita (a partir de ~60% da largura), cidade na largura toda.
+// Lightera: caixa do cabo GigaLan Green Cat.6. Hikvision: speed dome PTZ dupla lente. Ubiquiti: UniFi U6 Pro. TP-Link: TL-SG2428P.
 const heroSlides = [
   {
     src: cityNight,
@@ -503,28 +503,28 @@ const heroSlides = [
     points: [{ icon: "workspace_premium", label: "25 anos de experiência" }, { icon: "local_shipping", label: "Pronta entrega" }, { icon: "support_agent", label: "Atendimento consultivo" }],
   },
   {
-    src: "/hero/lightera-recorte.jpg",
-    title: "Cabeamento estruturado de ponta a ponta.",
-    text: "Patch panels, cabos e fibra óptica Lightera, a antiga Furukawa. A Qualilan é distribuidor autorizado.",
-    points: [{ icon: "cable", label: "Cabos Cat.6 e fibra óptica" }, { icon: "dns", label: "Patch panels e organizadores" }, { icon: "verified", label: "Distribuidor autorizado" }],
+    src: "/hero/lightera-caixa.jpg",
+    title: "Cabo de rede Cat.6 que respeita o planeta.",
+    text: "GigaLan Green, o cabo Cat.6 da Lightera (antiga Furukawa), e todo o cabeamento estruturado da marca. A Qualilan é distribuidor autorizado.",
+    points: [{ icon: "cable", label: "Cat.6 para redes gigabit" }, { icon: "eco", label: "Totalmente reciclável" }, { icon: "verified", label: "Distribuidor autorizado" }],
     brand: getBrand("lightera")!,
   },
   {
-    src: "/hero/hikvision-recorte.jpg",
+    src: "/hero/hikvision-cena.jpg",
     title: "CFTV de alta performance.",
     text: "Câmeras IP, speed domes PTZ e gravadores Hikvision para monitorar do comércio à indústria.",
     points: [{ icon: "face", label: "Captura de faces" }, { icon: "directions_car", label: "Detecção de veículos" }, { icon: "my_location", label: "Rastreamento inteligente" }],
     brand: getBrand("hikvision")!,
   },
   {
-    src: "/hero/ubiquiti-recorte.jpg",
+    src: "/hero/ubiquiti-cena.jpg",
     title: "Wi-Fi corporativo que cobre o prédio inteiro.",
     text: "Access points UniFi Wi-Fi 6, switches e rádios Ubiquiti para empresas e provedores.",
     points: [{ icon: "wifi", label: "Wi-Fi 6 de alta densidade" }, { icon: "hub", label: "Gestão central UniFi" }, { icon: "cell_tower", label: "Rádios airMAX para provedores" }],
     brand: getBrand("ubiquiti")!,
   },
   {
-    src: "/hero/tp-link-recorte.jpg",
+    src: "/hero/tp-link-cena.jpg",
     title: "Switches para redes que não param.",
     text: "Switches gerenciáveis, roteadores e soluções Omada TP-Link para redes empresariais.",
     points: [{ icon: "bolt", label: "PoE+ para câmeras e APs" }, { icon: "cloud", label: "Gestão Omada na nuvem" }, { icon: "settings_ethernet", label: "Uplink SFP para fibra" }],

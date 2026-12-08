@@ -19,8 +19,8 @@ export type BackdropSlide = {
   };
 };
 
-// Banner do topo da Home. 1º slide: foto da cidade no fundo inteiro. Slides de marca: produto numa área própria
-// à direita (no celular, acima do texto), sem nada por cima. O texto é HTML, nítido em qualquer tela.
+// Banner do topo da Home. Cada slide tem foto, título, texto e 3 tópicos com ícone. Nos slides de marca o
+// produto nunca fica embaixo de texto: no computador o texto ocupa só a esquerda; no celular a foto vem antes.
 // A altura vem do conteúdo (título, texto, pontos, busca e "mais procurados").
 // Troca a cada 5 s, para com o mouse no banner e não troca sozinho para quem pede menos movimento.
 export function HeroBackdrop({
@@ -50,7 +50,7 @@ export function HeroBackdrop({
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
     >
-      {/* Fundo: só a foto da cidade (1º slide) ocupa o banner inteiro, com a camada azul do manual da marca. */}
+      {/* Foto da cidade (1º slide): fundo inteiro do banner, em qualquer tela. */}
       <div aria-hidden className="absolute inset-0 overflow-hidden">
         <Image
           src={slides[0].src}
@@ -62,48 +62,59 @@ export function HeroBackdrop({
           quality={90}
           className={`hero-photo object-cover object-right transition-opacity duration-500 ${active === 0 ? "opacity-100" : "opacity-0"}`}
         />
-        <div className="absolute inset-0 bg-profundo/40" />
-        {/* Efeito das laterais: azul sólido atrás do texto, abrindo para a foto à direita. */}
-        <div className="absolute inset-0 bg-gradient-to-r from-profundo via-profundo/80 to-profundo/20 md:via-profundo/65 md:to-transparent" />
-        {/* Degradê na base: a foto se funde no azul da onda, sem linha reta. */}
-        <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-b from-transparent to-profundo" />
       </div>
 
-      {/* Produto da marca: área própria à direita do texto (no celular, acima dele), foto inteira com as bordas
-          esfumadas no azul. Nenhum texto passa por cima do produto. Fotos recortadas no produto (1600×1040). */}
-      <div
-        aria-hidden
-        className="pointer-events-none relative h-56 sm:h-72 lg:absolute lg:bottom-24 lg:left-[max(calc(50%+150px),700px)] lg:right-0 lg:top-8 lg:h-auto"
-      >
-        {/* A caixa interna tem a proporção da foto (cabe inteira, como object-contain): assim a máscara
-            esfuma as bordas da própria foto, e não as da área vazia em volta. */}
-        <div className="absolute inset-0 flex items-center justify-center [container-type:size] lg:justify-end">
-          <div className="relative aspect-[20/13] w-[min(100cqw,calc(100cqh*20/13))] [mask-composite:intersect] [mask-image:linear-gradient(to_right,transparent,#000_18%,#000_90%,transparent),linear-gradient(to_bottom,transparent,#000_14%,#000_84%,transparent)]">
-            {slides.map((s, i) =>
-              i === 0 ? null : (
-                <Image
-                  key={i}
-                  src={s.src}
-                  alt=""
-                  fill
-                  sizes="(min-width: 1024px) 50vw, 100vw"
-                  quality={90}
-                  className={`object-cover transition-opacity duration-500 ${i === active ? "opacity-100" : "opacity-0"}`}
-                />
-              ),
-            )}
-          </div>
+      {/* Fotos das marcas (2400×1030, produto entre 60% e 95% da largura, cenário na largura toda).
+          Computador (xl+): fundo inteiro, ancorado à direita, e o texto fica à esquerda do produto.
+          Celular e tablet: bloco acima do texto, também ancorado à direita, com o produto inteiro. */}
+      <div aria-hidden className="pointer-events-none relative h-72 overflow-hidden sm:h-80 md:h-[26rem] xl:absolute xl:inset-0 xl:h-auto">
+        {slides.map((s, i) =>
+          i === 0 ? null : (
+            <Image
+              key={i}
+              src={s.src}
+              alt=""
+              fill
+              sizes="100vw"
+              quality={90}
+              className={`object-cover object-right transition-opacity duration-500 xl:object-[right_40%] ${i === active ? "opacity-100" : "opacity-0"}`}
+            />
+          ),
+        )}
+      </div>
+
+      <div aria-hidden className="pointer-events-none absolute inset-0">
+        {/* 1º slide: camada azul do manual da marca e azul sólido atrás do texto. */}
+        <div className={`absolute inset-0 transition-opacity duration-500 ${active === 0 ? "opacity-100" : "opacity-0"}`}>
+          <div className="absolute inset-0 bg-profundo/40" />
+          <div className="absolute inset-0 bg-gradient-to-r from-profundo via-profundo/80 to-profundo/20 md:via-profundo/65 md:to-transparent" />
         </div>
+        {/* Marcas no computador: escurece só o lado do texto; some antes de chegar no produto (60% da foto). */}
+        <div
+          className={`absolute inset-0 hidden bg-gradient-to-r from-profundo/90 via-profundo/55 via-30% to-transparent to-50% transition-opacity duration-500 xl:block ${active === 0 ? "opacity-0" : "opacity-100"}`}
+        />
+        {/* Degradê na base: o banner se funde no azul da onda, sem linha reta. */}
+        <div className="absolute inset-x-0 bottom-0 h-[16%] bg-gradient-to-b from-transparent to-profundo" />
       </div>
 
-      <div className="relative mx-auto max-w-6xl px-5 pb-12 pt-6 md:pb-14 lg:pt-20">
+      {/* Símbolo da Qualilan no canto, como nas artes da marca (em cima: embaixo fica o botão do WhatsApp). */}
+      <Image
+        src="/brand/q-branco.png"
+        alt=""
+        aria-hidden
+        width={64}
+        height={64}
+        className="pointer-events-none absolute right-5 top-5 h-auto w-8 opacity-90 md:w-10"
+      />
+
+      <div className="relative mx-auto max-w-6xl px-5 pb-14 pt-6 md:pb-16 xl:pt-20">
         {/* Texto do slide: todos na mesma célula da grade (a altura não pula na troca), só o ativo aparece. */}
-        <div className="grid lg:min-h-[23rem]">
+        <div className="grid xl:min-h-[25rem]">
           {slides.map((s, i) => (
             <div
               key={i}
               aria-hidden={i !== active}
-              className={`col-start-1 row-start-1 max-w-xl transition-opacity duration-300 ${i === 0 ? "lg:max-w-2xl" : "lg:max-w-[min(36rem,calc(50vw-6rem))]"} ${i === active ? "opacity-100" : "invisible opacity-0"}`}
+              className={`col-start-1 row-start-1 max-w-xl transition-opacity duration-300 ${i === 0 ? "lg:max-w-2xl" : "xl:max-w-[min(36rem,calc(50vw-6rem))]"} ${i === active ? "opacity-100" : "invisible opacity-0"}`}
             >
               <p className={`text-[2.3rem] font-bold leading-[1.05] tracking-[-0.03em] md:text-[3.25rem] ${i === 0 ? "hero-title" : ""}`}>
                 {s.title}
@@ -115,13 +126,13 @@ export function HeroBackdrop({
                 {s.text}
               </p>
               <ul
-                className={`mt-6 flex flex-col gap-3 text-[15px] text-white/90 ${i === 0 ? "hero-in" : ""}`}
+                className={`mt-6 flex flex-col gap-3.5 text-[15px] text-white/90 ${i === 0 ? "hero-in" : ""}`}
                 style={{ "--i": 2 } as React.CSSProperties}
               >
                 {s.points.map((p) => (
-                  <li key={p.label} className="flex items-center gap-3">
-                    <span aria-hidden className="icon text-[22px]! text-celeste">
-                      {p.icon}
+                  <li key={p.label} className="flex items-center gap-3.5">
+                    <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-full border border-celeste/40 bg-celeste/10">
+                      <span className="icon text-[20px]! text-celeste">{p.icon}</span>
                     </span>
                     {p.label}
                   </li>
