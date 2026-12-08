@@ -51,8 +51,9 @@ export function HeroBackdrop({
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
     >
-      {/* Foto da cidade (1º slide): fundo inteiro do banner. No celular (abaixo de md) não há fotos, só o azul. */}
-      <div aria-hidden className="absolute inset-0 hidden overflow-hidden md:block">
+      {/* Foto da cidade (1º slide): fundo inteiro do banner. No celular (abaixo de md) fica em todos os slides, bem
+          apagada, e as fotos das marcas somem. */}
+      <div aria-hidden className="absolute inset-0 overflow-hidden">
         <Image
           src={slides[0].src}
           alt=""
@@ -61,7 +62,7 @@ export function HeroBackdrop({
           placeholder={typeof slides[0].src === "string" ? "empty" : "blur"}
           sizes="100vw"
           quality={90}
-          className={`hero-photo object-cover object-right transition-opacity duration-500 ${active === 0 ? "opacity-100" : "opacity-0"}`}
+          className={`hero-photo object-cover object-right transition-opacity duration-500 ${active === 0 ? "opacity-20 md:opacity-100" : "opacity-20 md:opacity-0"}`}
         />
       </div>
 
@@ -85,8 +86,9 @@ export function HeroBackdrop({
       </div>
 
       <div aria-hidden className="pointer-events-none absolute inset-0">
-        {/* 1º slide no celular e tablet: a foto fica atrás do texto, então leva camada azul e azul sólido à esquerda. */}
-        <div className={`absolute inset-0 transition-opacity duration-500 xl:hidden ${active === 0 ? "opacity-100" : "opacity-0"}`}>
+        {/* 1º slide no tablet: a foto fica atrás do texto, então leva camada azul e azul sólido à esquerda.
+            No celular a foto já está apagada e dispensa a camada. */}
+        <div className={`absolute inset-0 hidden transition-opacity duration-500 md:block xl:hidden ${active === 0 ? "opacity-100" : "opacity-0"}`}>
           <div className="absolute inset-0 bg-profundo/40" />
           <div className="absolute inset-0 bg-gradient-to-r from-profundo via-profundo/80 to-profundo/20 md:via-profundo/65 md:to-transparent" />
         </div>
@@ -133,9 +135,9 @@ export function HeroBackdrop({
               >
                 {s.points.map((p) => (
                   <li key={p.label} className="flex items-center gap-3.5">
-                    {/* Neon: anel fino quase branco + brilho curto e forte (por fora e por dentro), fundo escuro limpo. */}
-                    <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-full border-[1.5px] border-[#d6e6ff] bg-profundo/70 shadow-[0_0_2px_#fff,0_0_7px_#8fbaff,0_0_16px_#3d7bff,inset_0_0_7px_#3d7bff]">
-                      <span className="icon text-[20px]! text-[#eaf2ff] [filter:drop-shadow(0_0_1px_#fff)_drop-shadow(0_0_4px_#8fbaff)_drop-shadow(0_0_9px_#3d7bff)]">{p.icon}</span>
+                    {/* Neon: anel e traço do ícone finos (peso 200), quase brancos + brilho curto e forte (por fora e por dentro), fundo escuro limpo. */}
+                    <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-full border border-[#d6e6ff] bg-profundo/70 shadow-[0_0_2px_#fff,0_0_7px_#8fbaff,0_0_16px_#3d7bff,inset_0_0_7px_#3d7bff]">
+                      <span className="icon text-[20px]! font-extralight! text-[#eaf2ff] [filter:drop-shadow(0_0_1px_#fff)_drop-shadow(0_0_4px_#8fbaff)_drop-shadow(0_0_9px_#3d7bff)]">{p.icon}</span>
                     </span>
                     <span>
                       {p.strong && <strong className="font-bold text-white">{p.strong} </strong>}
