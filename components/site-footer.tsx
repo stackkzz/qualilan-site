@@ -120,18 +120,9 @@ export function SiteFooter() {
 
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-6 text-xs text-white/65 sm:flex-row sm:justify-between">
-          <div className="flex flex-col gap-1">
-            <p>
-              © <CurrentYear /> Qualilan. CNPJ {site.cnpj}.
-            </p>
-            {/* Crédito de quem fez o site (Zaion), com link para o site deles */}
-            <p>
-              Site feito por{" "}
-              <a href="https://zailink.com.br" target="_blank" rel="noopener" className="font-semibold text-white/80 hover:text-white">
-                Zaion
-              </a>
-            </p>
-          </div>
+          <p>
+            © <CurrentYear /> Qualilan. CNPJ {site.cnpj}.
+          </p>
           <ul className="flex flex-wrap gap-x-5 gap-y-1">
             {legalPages.map((p) => (
               <li key={p.href}>
@@ -141,6 +132,22 @@ export function SiteFooter() {
               </li>
             ))}
           </ul>
+        </div>
+      </div>
+
+      {/* Crédito de quem fez o site (Zaion): faixa própria no fim, em selo com link para o site deles */}
+      <div className="border-t border-white/10">
+        <div className="mx-auto flex max-w-6xl justify-center px-5 py-5">
+          <a
+            href="https://zailink.com.br"
+            target="_blank"
+            rel="noopener"
+            className="group inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-5 py-2.5 text-sm text-white/75 transition-colors hover:border-laranja hover:text-white"
+          >
+            Site desenvolvido por
+            <span className="text-base font-bold tracking-wide text-white">Zaion</span>
+            <span className="icon text-lg! text-laranja transition-transform group-hover:translate-x-0.5">arrow_forward</span>
+          </a>
         </div>
       </div>
     </footer>
