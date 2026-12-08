@@ -10,8 +10,9 @@ export type BackdropSlide = {
   brand?: { name: string; slug: string; logo: string; logoW: number; logoH: number };
 };
 
-// Banner do topo da Home: cada slide é uma arte inteira (2400×800, proporção 3:1), mostrada sem corte;
-// 3:1 para o banner caber inteiro na tela junto com o cabeçalho em notebooks e monitores comuns.
+// Banner do topo da Home: cada slide é uma arte inteira de 2400×1000. No computador o banner ocupa a tela toda
+// (altura da janela menos o cabeçalho), então as bordas da arte podem ser cortadas conforme o monitor:
+// o conteúdo importante fica numa zona segura central de 1800×650, e os 200 px de baixo ficam livres para a faixa.
 // Embaixo fica uma faixa com os "mais procurados" (children), o selo da marca do slide e as bolinhas.
 // No computador a faixa fica por cima do banner; no celular, logo abaixo dele, para não cobrir a arte.
 // Troca a cada 7 s, para com o mouse na faixa e não troca sozinho para quem pede menos movimento.
@@ -28,7 +29,8 @@ export function HeroBackdrop({ slides, children }: { slides: BackdropSlide[]; ch
   const brand = slides[active]?.brand;
   return (
     <div className="relative">
-      <div className="relative aspect-[3/1] overflow-hidden">
+      {/* Celular: proporção da arte. Computador: altura da tela menos o cabeçalho (arte cortada nas bordas, ver zona segura). */}
+      <div className="relative aspect-[12/5] overflow-hidden md:aspect-auto md:h-[calc(100svh-var(--hero-top))] md:min-h-[26rem]">
         {slides.map((s, i) => (
           <Image
             key={i}
@@ -43,10 +45,12 @@ export function HeroBackdrop({ slides, children }: { slides: BackdropSlide[]; ch
             className={`object-cover transition-opacity duration-1000 ${i === active ? "opacity-100" : "opacity-0"}`}
           />
         ))}
+        {/* Degradê na base: a arte se funde no azul da onda, sem linha reta. */}
+        <div aria-hidden className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-b from-transparent via-profundo/55 to-profundo" />
       </div>
 
       <div
-        className="md:absolute md:inset-x-0 md:bottom-0 md:bg-gradient-to-t md:from-marinho/80 md:via-marinho/40 md:to-transparent md:pt-14"
+        className="md:absolute md:inset-x-0 md:bottom-0"
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
         onFocus={() => setPaused(true)}

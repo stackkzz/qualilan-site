@@ -1,5 +1,11 @@
 @import "tailwindcss";
 
+/* Altura acima do banner da Home: faixa de demonstração (32 px) + cabeçalho (73 px).
+   Ao tirar a faixa de demonstração, trocar para 73px. */
+:root {
+  --hero-top: 105px;
+}
+
 /* Tokens do Manual da Marca Qualilan (out/2025) */
 @theme {
   --color-profundo: #121744;
