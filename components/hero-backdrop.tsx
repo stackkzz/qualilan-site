@@ -138,7 +138,7 @@ export function HeroBackdrop({
                     {/* Selo nítido: círculo azul sólido, aro celeste fino e ícone de traço fino sem
                         desfoque (o brilho fica só num halo discreto do círculo). */}
                     <span aria-hidden className="grid size-11 shrink-0 place-items-center rounded-full border-[1.5px] border-[#8fbaff] bg-profundo shadow-[0_0_12px_rgb(61_123_255/0.45)]">
-                      <span className="icon text-[24px]! font-extralight! text-[#b9d3ff]">{p.icon}</span>
+                      <span className="icon text-[24px]! font-extralight! text-[#dbe8ff] [text-shadow:0_0_2px_#8fbaff,0_0_6px_rgb(61_123_255/0.9)]">{p.icon}</span>
                     </span>
                     <span>
                       {p.strong && <strong className="font-bold text-white">{p.strong} </strong>}
