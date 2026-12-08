@@ -76,7 +76,7 @@ function WhatsAppButton({
 export default function Home() {
   return (
     <main className="overflow-x-clip">
-      {/* Topo: banner em arte inteira (o texto vem na própria arte); a busca fica na barra fixa do cabeçalho. */}
+      {/* Topo: banner com foto e texto por slide; a busca fica na barra fixa do cabeçalho. */}
       <section className="relative bg-profundo text-white">
         <h1 className="sr-only">Qualilan: infraestrutura de rede, segurança eletrônica e conectividade para empresas</h1>
         <HeroBackdrop slides={heroSlides}>
@@ -457,16 +457,39 @@ export default function Home() {
   );
 }
 
-// Banners do topo (arte inteira, 2400×1000). Hikvision já é arte da Qualilan; cidade à noite e as outras 3 marcas
-// ainda são fotos sem texto, esperando as artes.
-// shortcut: Lightera, Ubiquiti e TP-Link são do Unsplash (licença livre, sem crédito obrigatório), só para a demonstração;
-// trocar por fotos próprias ou licenciadas pela Qualilan antes do domínio oficial.
+// Banners do topo: foto + texto (o texto é HTML, ver HeroBackdrop). As fotos de produto das marcas foram geradas
+// por IA (Higgsfield, GPT Image) no mesmo padrão: produto à direita, lado esquerdo vazio em azul profundo.
+// shortcut: produtos genéricos, sem logo; trocar por fotos oficiais dos fabricantes se a Qualilan tiver.
 const heroSlides = [
-  { src: cityNight },
-  { src: "/hero/lightera.jpg", brand: getBrand("lightera")! },
-  { src: "/hero/hikvision-tela.jpg", alt: "Hikvision: CFTV de alta performance", brand: getBrand("hikvision")! },
-  { src: "/hero/ubiquiti.jpg", brand: getBrand("ubiquiti")! },
-  { src: "/hero/tp-link.jpg", brand: getBrand("tp-link")! },
+  {
+    src: cityNight,
+    title: "Infraestrutura inteligente para a sua empresa.",
+    text: "Infraestrutura de rede, segurança eletrônica e conectividade das marcas líderes, para empresas de todos os portes.",
+  },
+  {
+    src: "/hero/lightera-produto.jpg",
+    title: "Fibra óptica do backbone à última milha.",
+    text: "Cabos, conectores e cabeamento estruturado Lightera, a antiga Furukawa. A Qualilan é distribuidor autorizado.",
+    brand: getBrand("lightera")!,
+  },
+  {
+    src: "/hero/hikvision-produto.jpg",
+    title: "CFTV de alta performance.",
+    text: "Câmeras IP, speed domes PTZ e gravadores Hikvision para monitorar do comércio à indústria.",
+    brand: getBrand("hikvision")!,
+  },
+  {
+    src: "/hero/ubiquiti-produto.jpg",
+    title: "Wi-Fi corporativo que cobre o prédio inteiro.",
+    text: "Access points, switches e rádios UniFi e airMAX para empresas e provedores.",
+    brand: getBrand("ubiquiti")!,
+  },
+  {
+    src: "/hero/tp-link-produto.jpg",
+    title: "Switches para redes que não param.",
+    text: "Switches gerenciáveis, roteadores e soluções Omada TP-Link para redes empresariais.",
+    brand: getBrand("tp-link")!,
+  },
 ];
 
 // Só categorias com produto. O número do título é o do mix total da Qualilan (o catálogo do site mostra uma parte).
