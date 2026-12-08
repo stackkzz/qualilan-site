@@ -138,27 +138,29 @@ export function HeroBackdrop({
         className={`pointer-events-none absolute right-5 top-5 hidden h-auto w-10 transition-opacity duration-500 md:block ${slides[active]?.art ? "opacity-0" : "opacity-90"}`}
       />
 
-      <div className="relative mx-auto max-w-6xl px-5 pb-14 pt-6 md:pb-16 xl:pt-20">
+      {/* No computador, espaços e título acompanham a altura da tela (vh com limites): em notebook o banner
+          encolhe e a busca segue visível; em monitor grande fica no tamanho cheio. */}
+      <div className="relative mx-auto max-w-6xl px-5 pb-14 pt-6 md:pb-16 xl:pb-[clamp(2.5rem,6vh,4rem)] xl:pt-[clamp(2.5rem,6vh,5rem)]">
         {/* Texto do slide: todos na mesma célula da grade (a altura não pula na troca), só o ativo aparece. */}
-        <div className="grid xl:min-h-[25rem]">
+        <div className="grid xl:min-h-[clamp(20rem,40vh,25rem)]">
           {slides.map((s, i) => (
             <div
               key={i}
               aria-hidden={i !== active}
               className={`col-start-1 row-start-1 max-w-xl transition-opacity duration-300 ${i === city ? "lg:max-w-2xl" : "xl:max-w-[min(36rem,calc(50vw-6rem))]"} ${i === active ? "opacity-100" : "invisible opacity-0"}`}
             >
-              <p className={`text-[2.3rem] font-bold leading-[1.05] tracking-[-0.03em] md:text-[3.25rem] ${i === 0 ? "hero-title" : ""}`}>
+              <p className={`text-[2.3rem] font-bold leading-[1.05] tracking-[-0.03em] md:text-[3.25rem] xl:text-[clamp(2.75rem,5.6vh,3.25rem)] ${i === 0 ? "hero-title" : ""}`}>
                 {s.title}
               </p>
               <p
-                className={`mt-4 text-lg leading-relaxed text-white/75 ${i === 0 ? "hero-in" : ""}`}
+                className={`mt-4 text-lg leading-relaxed xl:mt-[clamp(0.75rem,1.8vh,1rem)] text-white/75 ${i === 0 ? "hero-in" : ""}`}
                 style={{ "--i": 1 } as React.CSSProperties}
               >
                 {s.text}
               </p>
               {s.points && (
               <ul
-                className={`mt-6 flex flex-col gap-3.5 text-[15px] text-white/90 ${i === 0 ? "hero-in" : ""}`}
+                className={`mt-6 flex flex-col gap-3.5 text-[15px] xl:mt-[clamp(1rem,2.6vh,1.5rem)] xl:gap-[clamp(0.6rem,1.4vh,0.875rem)] text-white/90 ${i === 0 ? "hero-in" : ""}`}
                 style={{ "--i": 2 } as React.CSSProperties}
               >
                 {s.points.map((p) => (
@@ -177,7 +179,7 @@ export function HeroBackdrop({
               </ul>
               )}
               {s.actions && (
-                <div className={`mt-7 flex flex-wrap items-center gap-3 ${i === 0 ? "hero-in" : ""}`} style={{ "--i": 2 } as React.CSSProperties}>
+                <div className={`mt-7 flex flex-wrap items-center gap-3 xl:mt-[clamp(1.25rem,3vh,1.75rem)] ${i === 0 ? "hero-in" : ""}`} style={{ "--i": 2 } as React.CSSProperties}>
                   {s.actions}
                 </div>
               )}

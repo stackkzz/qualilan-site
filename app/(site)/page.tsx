@@ -129,7 +129,7 @@ export default function Home() {
               action="/catalogo"
               role="search"
               style={{ "--i": 2 } as React.CSSProperties}
-              className="hero-in mt-8 max-w-xl xl:max-w-lg"
+              className="hero-in mt-8 max-w-xl xl:mt-[clamp(1.25rem,3.4vh,2rem)] xl:max-w-lg"
             >
               <label htmlFor="q" className="sr-only">
                 Buscar no catálogo
