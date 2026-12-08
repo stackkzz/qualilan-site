@@ -73,6 +73,48 @@ function WhatsAppButton({
   );
 }
 
+// Chamada de orçamento (fim da página e 1º banner): WhatsApp com o fio verde e o link do catálogo.
+function QuoteActions() {
+  return (
+    <>
+      <span className="wa-fiber">
+        <WhatsAppButton message={quoteMessage}>Solicitar orçamento</WhatsAppButton>
+      </span>
+      <Link
+        href="/catalogo"
+        className="inline-flex items-center gap-1 rounded-full px-5 py-3 font-semibold text-white/80 hover:text-white"
+      >
+        Ver o catálogo
+        <span className="icon text-xl!">chevron_right</span>
+      </Link>
+    </>
+  );
+}
+
+// Símbolo Q limpo (o manual proíbe brilho e sombra no logo), com anéis de sinal ao redor.
+// Disco sólido atrás do símbolo: os fios passam por baixo e nunca cruzam o logo.
+function QSignal({ className = "" }: { className?: string }) {
+  return (
+    <div aria-hidden className={`pointer-events-none relative aspect-square w-full ${className}`}>
+      <span className="absolute inset-6 rounded-full bg-profundo ring-1 ring-white/10" />
+      {[0, 1, 2].map((i) => (
+        <span
+          key={i}
+          style={{ animationDelay: `${i * 1.2}s` }}
+          className={`q-ripple absolute inset-0 rounded-full border-2 ${i === 1 ? "border-laranja/60" : "border-white/35"}`}
+        />
+      ))}
+      <Image
+        src="/brand/q-branco.png"
+        alt=""
+        width={1204}
+        height={1244}
+        className="q-float absolute inset-14 h-auto w-[calc(100%-7rem)]"
+      />
+    </div>
+  );
+}
+
 export default function Home() {
   return (
     <main className="overflow-x-clip">
@@ -449,42 +491,10 @@ export default function Home() {
               personalizada.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <span className="wa-fiber">
-                <WhatsAppButton message={quoteMessage}>
-                  Solicitar orçamento
-                </WhatsAppButton>
-              </span>
-              <Link
-                href="/catalogo"
-                className="inline-flex items-center gap-1 rounded-full px-5 py-3 font-semibold text-white/80 hover:text-white"
-              >
-                Ver o catálogo
-                <span className="icon text-xl!">chevron_right</span>
-              </Link>
+              <QuoteActions />
             </div>
           </div>
-          {/* Símbolo Q limpo (o manual proíbe brilho e sombra no logo), com anéis de sinal ao redor.
-              Disco sólido atrás do símbolo: os fios passam por baixo e nunca cruzam o logo. */}
-          <div
-            aria-hidden
-            className="pointer-events-none relative mx-auto hidden aspect-square w-full max-w-[22rem] md:block"
-          >
-            <span className="absolute inset-6 rounded-full bg-profundo ring-1 ring-white/10" />
-            {[0, 1, 2].map((i) => (
-              <span
-                key={i}
-                style={{ animationDelay: `${i * 1.2}s` }}
-                className={`q-ripple absolute inset-0 rounded-full border-2 ${i === 1 ? "border-laranja/60" : "border-white/35"}`}
-              />
-            ))}
-            <Image
-              src="/brand/q-branco.png"
-              alt=""
-              width={1204}
-              height={1244}
-              className="q-float absolute inset-14 h-auto w-[calc(100%-7rem)]"
-            />
-          </div>
+          <QSignal className="mx-auto hidden max-w-[22rem] md:block" />
         </div>
       </section>
     </main>
@@ -496,6 +506,12 @@ export default function Home() {
 // (Higgsfield, GPT Image) para o mesmo cenário noturno: produto grande à direita (a partir de ~60% da largura), cidade na largura toda.
 // Lightera: caixa do cabo GigaLan Green Cat.6. Hikvision: speed dome PTZ dupla lente. Ubiquiti: UniFi U6 Pro. TP-Link: TL-SG2428P.
 const heroSlides = [
+  {
+    title: "Você procura soluções de alta performance, entrega rápida e suporte especializado?",
+    text: "Nossa equipe analisa a sua necessidade e envia uma cotação personalizada.",
+    actions: <QuoteActions />,
+    art: <QSignal />,
+  },
   {
     src: cityNight,
     title: "Infraestrutura inteligente para a sua empresa.",

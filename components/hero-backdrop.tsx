@@ -5,12 +5,16 @@ import Link from "next/link";
 import { useEffect, useState, type ReactNode } from "react";
 
 export type BackdropSlide = {
-  src: StaticImageData | string;
+  // Foto do slide. O 1º slide com foto e sem marca é a cidade (fundo do banner); os de marca trazem o produto.
+  // Sem foto: slide de chamada, com grade técnica no fundo e `art` à direita.
+  src?: StaticImageData | string;
   title: string;
   text: string;
   // Pontos curtos com ícone (3 ou 4) (nome do Material Symbols, precisa estar na lista de app/layout.tsx).
   // strong: nome em negrito antes do texto (ex.: tecnologia da marca)
-  points: { icon: string; label: string; strong?: string }[];
+  points?: { icon: string; label: string; strong?: string }[];
+  actions?: ReactNode; // botões abaixo do texto
+  art?: ReactNode; // arte à direita (no lugar do produto) nos slides sem foto
   brand?: {
     name: string;
     slug: string;
@@ -43,6 +47,8 @@ export function HeroBackdrop({
   }, [active, paused, slides.length]);
 
   const brand = slides[active]?.brand;
+  const city = slides.findIndex((s) => s.src && !s.brand);
+  const citySrc = slides[city]?.src;
   return (
     <div
       className="relative"
@@ -51,27 +57,48 @@ export function HeroBackdrop({
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
     >
-      {/* Foto da cidade (1º slide): fundo inteiro do banner. No celular (abaixo de md) fica em todos os slides, bem
+      {/* Foto da cidade: fundo inteiro do banner. No celular (abaixo de md) fica em todos os slides, bem
           apagada, e as fotos das marcas somem. */}
-      <div aria-hidden className="absolute inset-0 overflow-hidden">
-        <Image
-          src={slides[0].src}
-          alt=""
-          fill
-          preload
-          placeholder={typeof slides[0].src === "string" ? "empty" : "blur"}
-          sizes="100vw"
-          quality={90}
-          className={`hero-photo object-cover object-right transition-opacity duration-500 ${active === 0 ? "opacity-20 md:opacity-100" : "opacity-20 md:opacity-0"}`}
-        />
-      </div>
+      {citySrc && (
+        <div aria-hidden className="absolute inset-0 overflow-hidden">
+          <Image
+            src={citySrc}
+            alt=""
+            fill
+            preload
+            placeholder={typeof citySrc === "string" ? "empty" : "blur"}
+            sizes="100vw"
+            quality={90}
+            className={`hero-photo object-cover object-right transition-opacity duration-500 ${active === city ? "opacity-20 md:opacity-100" : "opacity-20 md:opacity-0"}`}
+          />
+        </div>
+      )}
+
+      {/* Slides sem foto (tablet e computador): grade técnica no azul liso. */}
+      {slides.map((s, i) =>
+        s.art ? (
+          <div
+            key={i}
+            aria-hidden
+            className={`tech-grid pointer-events-none absolute inset-0 hidden transition-opacity duration-500 md:block ${i === active ? "opacity-100" : "opacity-0"}`}
+          />
+        ) : null,
+      )}
 
       {/* Fotos das marcas (2400×1030, produto entre 60% e 95% da largura, cenário na largura toda).
           Computador (xl+): fundo inteiro, ancorado à direita, e o texto fica à esquerda do produto.
-          Tablet: bloco acima do texto, também ancorado à direita, com o produto inteiro. Celular: escondidas. */}
+          Tablet: bloco acima do texto, também ancorado à direita, com o produto inteiro. Celular: escondidas.
+          A arte dos slides sem foto fica no mesmo ponto do produto (80% × 48% no computador). */}
       <div aria-hidden className="pointer-events-none relative hidden h-[26rem] overflow-hidden md:block xl:absolute xl:inset-0 xl:h-auto">
         {slides.map((s, i) =>
-          i === 0 ? null : (
+          s.art ? (
+            <div
+              key={i}
+              className={`absolute left-1/2 top-1/2 w-[20rem] -translate-x-1/2 -translate-y-1/2 transition-opacity duration-500 xl:left-[80%] xl:top-[48%] xl:w-[22rem] ${i === active ? "opacity-100" : "opacity-0"}`}
+            >
+              {s.art}
+            </div>
+          ) : i === city || !s.src ? null : (
             <Image
               key={i}
               src={s.src}
@@ -86,9 +113,9 @@ export function HeroBackdrop({
       </div>
 
       <div aria-hidden className="pointer-events-none absolute inset-0">
-        {/* 1º slide no tablet: a foto fica atrás do texto, então leva camada azul e azul sólido à esquerda.
+        {/* Slide da cidade no tablet: a foto fica atrás do texto, então leva camada azul e azul sólido à esquerda.
             No celular a foto já está apagada e dispensa a camada. */}
-        <div className={`absolute inset-0 hidden transition-opacity duration-500 md:block xl:hidden ${active === 0 ? "opacity-100" : "opacity-0"}`}>
+        <div className={`absolute inset-0 hidden transition-opacity duration-500 md:block xl:hidden ${active === city ? "opacity-100" : "opacity-0"}`}>
           <div className="absolute inset-0 bg-profundo/40" />
           <div className="absolute inset-0 bg-gradient-to-r from-profundo via-profundo/80 to-profundo/20 md:via-profundo/65 md:to-transparent" />
         </div>
@@ -101,14 +128,14 @@ export function HeroBackdrop({
       </div>
 
       {/* Símbolo da Qualilan no canto, como nas artes da marca (em cima: embaixo fica o botão do WhatsApp).
-          Some no celular: sem foto, ele cairia em cima do título. */}
+          Some no celular (cairia em cima do título) e nos slides com arte (o Q já está na arte). */}
       <Image
         src="/brand/q-branco.png"
         alt=""
         aria-hidden
         width={64}
         height={64}
-        className="pointer-events-none absolute right-5 top-5 hidden h-auto w-10 opacity-90 md:block"
+        className={`pointer-events-none absolute right-5 top-5 hidden h-auto w-10 transition-opacity duration-500 md:block ${slides[active]?.art ? "opacity-0" : "opacity-90"}`}
       />
 
       <div className="relative mx-auto max-w-6xl px-5 pb-14 pt-6 md:pb-16 xl:pt-20">
@@ -118,7 +145,7 @@ export function HeroBackdrop({
             <div
               key={i}
               aria-hidden={i !== active}
-              className={`col-start-1 row-start-1 max-w-xl transition-opacity duration-300 ${i === 0 ? "lg:max-w-2xl" : "xl:max-w-[min(36rem,calc(50vw-6rem))]"} ${i === active ? "opacity-100" : "invisible opacity-0"}`}
+              className={`col-start-1 row-start-1 max-w-xl transition-opacity duration-300 ${i === city ? "lg:max-w-2xl" : "xl:max-w-[min(36rem,calc(50vw-6rem))]"} ${i === active ? "opacity-100" : "invisible opacity-0"}`}
             >
               <p className={`text-[2.3rem] font-bold leading-[1.05] tracking-[-0.03em] md:text-[3.25rem] ${i === 0 ? "hero-title" : ""}`}>
                 {s.title}
@@ -129,6 +156,7 @@ export function HeroBackdrop({
               >
                 {s.text}
               </p>
+              {s.points && (
               <ul
                 className={`mt-6 flex flex-col gap-3.5 text-[15px] text-white/90 ${i === 0 ? "hero-in" : ""}`}
                 style={{ "--i": 2 } as React.CSSProperties}
@@ -147,6 +175,12 @@ export function HeroBackdrop({
                   </li>
                 ))}
               </ul>
+              )}
+              {s.actions && (
+                <div className={`mt-7 flex flex-wrap items-center gap-3 ${i === 0 ? "hero-in" : ""}`} style={{ "--i": 2 } as React.CSSProperties}>
+                  {s.actions}
+                </div>
+              )}
             </div>
           ))}
         </div>
