@@ -76,7 +76,7 @@ function WhatsAppButton({
 export default function Home() {
   return (
     <main className="overflow-x-clip">
-      {/* Topo: banner com foto e texto por slide; a busca fica na barra fixa do cabeçalho. */}
+      {/* Topo: banner com foto, texto e tópicos por slide, a busca e os mais procurados logo abaixo. */}
       <section className="relative bg-profundo text-white">
         <h1 className="sr-only">Qualilan: infraestrutura de rede, segurança eletrônica e conectividade para empresas</h1>
         <HeroBackdrop
@@ -87,7 +87,7 @@ export default function Home() {
               action="/catalogo"
               role="search"
               style={{ "--i": 2 } as React.CSSProperties}
-              className="hero-in mt-9 max-w-xl"
+              className="hero-in mt-8 max-w-xl"
             >
               <label htmlFor="q" className="sr-only">
                 Buscar no catálogo
@@ -500,29 +500,34 @@ const heroSlides = [
     src: cityNight,
     title: "Infraestrutura inteligente para a sua empresa.",
     text: "Infraestrutura de rede, segurança eletrônica e conectividade das marcas líderes, para empresas de todos os portes.",
+    points: [{ icon: "workspace_premium", label: "25 anos de experiência" }, { icon: "local_shipping", label: "Pronta entrega" }, { icon: "support_agent", label: "Atendimento consultivo" }],
   },
   {
     src: "/hero/lightera-original.jpg",
     title: "Cabeamento estruturado de ponta a ponta.",
     text: "Patch panels, cabos e fibra óptica Lightera, a antiga Furukawa. A Qualilan é distribuidor autorizado.",
+    points: [{ icon: "cable", label: "Cabos Cat.6 e fibra óptica" }, { icon: "dns", label: "Patch panels e organizadores" }, { icon: "verified", label: "Distribuidor autorizado" }],
     brand: getBrand("lightera")!,
   },
   {
     src: "/hero/hikvision-original.jpg",
     title: "CFTV de alta performance.",
     text: "Câmeras IP, speed domes PTZ e gravadores Hikvision para monitorar do comércio à indústria.",
+    points: [{ icon: "face", label: "Captura de faces" }, { icon: "directions_car", label: "Detecção de veículos" }, { icon: "my_location", label: "Rastreamento inteligente" }],
     brand: getBrand("hikvision")!,
   },
   {
     src: "/hero/ubiquiti-original.jpg",
     title: "Wi-Fi corporativo que cobre o prédio inteiro.",
     text: "Access points UniFi Wi-Fi 6, switches e rádios Ubiquiti para empresas e provedores.",
+    points: [{ icon: "wifi", label: "Wi-Fi 6 de alta densidade" }, { icon: "hub", label: "Gestão central UniFi" }, { icon: "cell_tower", label: "Rádios airMAX para provedores" }],
     brand: getBrand("ubiquiti")!,
   },
   {
     src: "/hero/tp-link-original.jpg",
     title: "Switches para redes que não param.",
     text: "Switches gerenciáveis, roteadores e soluções Omada TP-Link para redes empresariais.",
+    points: [{ icon: "bolt", label: "PoE+ para câmeras e APs" }, { icon: "cloud", label: "Gestão Omada na nuvem" }, { icon: "settings_ethernet", label: "Uplink SFP para fibra" }],
     brand: getBrand("tp-link")!,
   },
 ];

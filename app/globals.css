@@ -14,6 +14,7 @@
   --color-laranja: #ff9900;
   --color-amarelo: #ffcc4d;
   --color-offwhite: #f2f2f2;
+  --color-celeste: #8fbaff; /* ícones claros sobre o azul profundo (tópicos do banner) */
   --font-sans: var(--font-inter), "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 
