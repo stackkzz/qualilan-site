@@ -25,7 +25,7 @@ import {
   units,
   whatsappLink,
 } from "@/lib/site";
-import cityNight from "@/public/ref/city-night.jpg";
+import cityNight from "@/public/hero/cidade-cena.jpg";
 
 const quoteMessage = "Olá, Qualilan! Gostaria de um orçamento.";
 const specialistMessage =

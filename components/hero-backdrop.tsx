@@ -84,15 +84,13 @@ export function HeroBackdrop({
       </div>
 
       <div aria-hidden className="pointer-events-none absolute inset-0">
-        {/* 1º slide: camada azul do manual da marca e azul sólido atrás do texto. */}
-        <div className={`absolute inset-0 transition-opacity duration-500 ${active === 0 ? "opacity-100" : "opacity-0"}`}>
+        {/* 1º slide no celular e tablet: a foto fica atrás do texto, então leva camada azul e azul sólido à esquerda. */}
+        <div className={`absolute inset-0 transition-opacity duration-500 xl:hidden ${active === 0 ? "opacity-100" : "opacity-0"}`}>
           <div className="absolute inset-0 bg-profundo/40" />
           <div className="absolute inset-0 bg-gradient-to-r from-profundo via-profundo/80 to-profundo/20 md:via-profundo/65 md:to-transparent" />
         </div>
-        {/* Marcas no computador: escurece só o lado do texto; some antes de chegar no produto (60% da foto). */}
-        <div
-          className={`absolute inset-0 hidden bg-gradient-to-r from-profundo/90 via-profundo/55 via-30% to-transparent to-50% transition-opacity duration-500 xl:block ${active === 0 ? "opacity-0" : "opacity-100"}`}
-        />
+        {/* Computador, todos os slides: escurece só o lado do texto; some antes de chegar no produto (60% da foto). */}
+        <div className="absolute inset-0 hidden bg-gradient-to-r from-profundo/90 via-profundo/55 via-30% to-transparent to-50% xl:block" />
         {/* Degradê na base: o banner se funde no azul da onda, sem linha reta. */}
         <div className="absolute inset-x-0 bottom-0 h-[16%] bg-gradient-to-b from-transparent to-profundo" />
       </div>
