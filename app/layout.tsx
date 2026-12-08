@@ -24,8 +24,9 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
+  // suppressHydrationWarning: o script do banner da Home grava --hz no style do <html> antes da hidratação
   return (
-    <html lang="pt-BR" className={`${inter.variable} antialiased`}>
+    <html lang="pt-BR" className={`${inter.variable} antialiased`} suppressHydrationWarning>
       <head>
         {/* Abre a conexão com o Google Fonts antes: os ícones aparecem mais cedo */}
         <link rel="preconnect" href="https://fonts.googleapis.com" />

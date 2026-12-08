@@ -7,6 +7,7 @@ import Link from "next/link";
 import { BlogTeaser } from "@/components/blog-teaser";
 import { brandPageFor, getBrand } from "@/lib/brands";
 import { HeroBackdrop } from "@/components/hero-backdrop";
+import { heroZoomScript } from "@/lib/hero-zoom";
 import { listedCategories } from "@/lib/catalog";
 import { IconTile } from "@/components/icon-tile";
 import { NetworkMap } from "@/components/network-map";
@@ -120,6 +121,7 @@ export default function Home() {
     <main className="overflow-x-clip">
       {/* Topo: banner com foto, texto e tópicos por slide, a busca e os mais procurados logo abaixo. */}
       <section data-wa-calm className="relative bg-profundo text-white">
+        <script dangerouslySetInnerHTML={{ __html: heroZoomScript }} />
         <h1 className="sr-only">Qualilan: infraestrutura de rede, segurança eletrônica e conectividade para empresas</h1>
         <HeroBackdrop
           slides={heroSlides}
@@ -129,7 +131,7 @@ export default function Home() {
               action="/catalogo"
               role="search"
               style={{ "--i": 2 } as React.CSSProperties}
-              className="hero-in mt-8 max-w-xl xl:mt-[clamp(1.25rem,3.4vh,2rem)] xl:max-w-lg"
+              className="hero-in mt-8 max-w-xl xl:max-w-lg"
             >
               <label htmlFor="q" className="sr-only">
                 Buscar no catálogo
