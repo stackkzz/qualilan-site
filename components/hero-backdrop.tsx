@@ -10,7 +10,8 @@ export type BackdropSlide = {
   brand?: { name: string; slug: string; logo: string; logoW: number; logoH: number };
 };
 
-// Banner do topo da Home: cada slide é uma arte inteira (2400×1000, proporção 12:5), mostrada sem corte.
+// Banner do topo da Home: cada slide é uma arte inteira (2400×800, proporção 3:1), mostrada sem corte;
+// 3:1 para o banner caber inteiro na tela junto com o cabeçalho em notebooks e monitores comuns.
 // Embaixo fica uma faixa com os "mais procurados" (children), o selo da marca do slide e as bolinhas.
 // No computador a faixa fica por cima do banner; no celular, logo abaixo dele, para não cobrir a arte.
 // Troca a cada 7 s, para com o mouse na faixa e não troca sozinho para quem pede menos movimento.
@@ -27,7 +28,7 @@ export function HeroBackdrop({ slides, children }: { slides: BackdropSlide[]; ch
   const brand = slides[active]?.brand;
   return (
     <div className="relative">
-      <div className="relative aspect-[12/5] overflow-hidden">
+      <div className="relative aspect-[3/1] overflow-hidden">
         {slides.map((s, i) => (
           <Image
             key={i}

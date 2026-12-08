@@ -457,14 +457,14 @@ export default function Home() {
   );
 }
 
-// Banners do topo (arte inteira, 2400×1000). Hikvision já é arte da Qualilan; cidade à noite e as outras 3 marcas
+// Banners do topo (arte inteira, 2400×800). Hikvision já é arte da Qualilan; cidade à noite e as outras 3 marcas
 // ainda são fotos sem texto, esperando as artes.
 // shortcut: Lightera, Ubiquiti e TP-Link são do Unsplash (licença livre, sem crédito obrigatório), só para a demonstração;
 // trocar por fotos próprias ou licenciadas pela Qualilan antes do domínio oficial.
 const heroSlides = [
   { src: cityNight },
   { src: "/hero/lightera.jpg", brand: getBrand("lightera")! },
-  { src: "/hero/hikvision-banner.jpg", alt: "Hikvision: CFTV de alta performance", brand: getBrand("hikvision")! },
+  { src: "/hero/hikvision-3x1.jpg", alt: "Hikvision: CFTV de alta performance", brand: getBrand("hikvision")! },
   { src: "/hero/ubiquiti.jpg", brand: getBrand("ubiquiti")! },
   { src: "/hero/tp-link.jpg", brand: getBrand("tp-link")! },
 ];
