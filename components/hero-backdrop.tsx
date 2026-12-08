@@ -19,9 +19,9 @@ export type BackdropSlide = {
   };
 };
 
-// Banner do topo da Home. Cada slide é uma foto com o produto à direita (2400×1030, lado esquerdo vazio)
-// e o texto em HTML por cima, à esquerda: assim o texto fica nítido e nunca é cortado, em qualquer tela.
-// A altura vem do conteúdo (título, texto, pontos, busca e "mais procurados"), para caber na tela sem rolar.
+// Banner do topo da Home. 1º slide: foto da cidade no fundo inteiro. Slides de marca: produto numa área própria
+// à direita (no celular, acima do texto), sem nada por cima. O texto é HTML, nítido em qualquer tela.
+// A altura vem do conteúdo (título, texto, pontos, busca e "mais procurados").
 // Troca a cada 5 s, para com o mouse no banner e não troca sozinho para quem pede menos movimento.
 export function HeroBackdrop({
   slides,
@@ -50,52 +50,76 @@ export function HeroBackdrop({
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
     >
+      {/* Fundo: só a foto da cidade (1º slide) ocupa o banner inteiro, com a camada azul do manual da marca. */}
       <div aria-hidden className="absolute inset-0 overflow-hidden">
-        {slides.map((s, i) => (
-          <Image
-            key={i}
-            src={s.src}
-            alt=""
-            fill
-            preload={i === 0}
-            placeholder={typeof s.src === "string" ? "empty" : "blur"}
-            sizes="100vw"
-            quality={90}
-            className={`object-cover object-[78%_center] transition-opacity duration-500 md:object-right ${i === 0 ? "hero-photo" : ""} ${i === active ? "opacity-100" : "opacity-0"}`}
-          />
-        ))}
-        {/* Foto da cidade (1º slide) é clara: ganha a camada azul do manual da marca por cima. */}
-        <div className={`absolute inset-0 bg-profundo/40 transition-opacity duration-500 ${active === 0 ? "opacity-100" : "opacity-0"}`} />
+        <Image
+          src={slides[0].src}
+          alt=""
+          fill
+          preload
+          placeholder={typeof slides[0].src === "string" ? "empty" : "blur"}
+          sizes="100vw"
+          quality={90}
+          className={`hero-photo object-cover object-right transition-opacity duration-500 ${active === 0 ? "opacity-100" : "opacity-0"}`}
+        />
+        <div className="absolute inset-0 bg-profundo/40" />
         {/* Efeito das laterais: azul sólido atrás do texto, abrindo para a foto à direita. */}
-        <div className="absolute inset-0 bg-gradient-to-r from-profundo via-profundo/80 to-profundo/10 md:via-profundo/65 md:to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-profundo via-profundo/80 to-profundo/20 md:via-profundo/65 md:to-transparent" />
         {/* Degradê na base: a foto se funde no azul da onda, sem linha reta. */}
         <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-b from-transparent to-profundo" />
       </div>
 
-      <div className="relative mx-auto max-w-6xl px-5 pb-10 pt-12 md:pb-12 md:pt-16">
+      {/* Produto da marca: área própria à direita do texto (no celular, acima dele), foto inteira com as bordas
+          esfumadas no azul. Nenhum texto passa por cima do produto. Fotos recortadas no produto (1600×1040). */}
+      <div
+        aria-hidden
+        className="pointer-events-none relative h-56 sm:h-72 lg:absolute lg:bottom-24 lg:left-[max(calc(50%+150px),700px)] lg:right-0 lg:top-8 lg:h-auto"
+      >
+        {/* A caixa interna tem a proporção da foto (cabe inteira, como object-contain): assim a máscara
+            esfuma as bordas da própria foto, e não as da área vazia em volta. */}
+        <div className="absolute inset-0 flex items-center justify-center [container-type:size] lg:justify-end">
+          <div className="relative aspect-[20/13] w-[min(100cqw,calc(100cqh*20/13))] [mask-composite:intersect] [mask-image:linear-gradient(to_right,transparent,#000_18%,#000_90%,transparent),linear-gradient(to_bottom,transparent,#000_14%,#000_84%,transparent)]">
+            {slides.map((s, i) =>
+              i === 0 ? null : (
+                <Image
+                  key={i}
+                  src={s.src}
+                  alt=""
+                  fill
+                  sizes="(min-width: 1024px) 50vw, 100vw"
+                  quality={90}
+                  className={`object-cover transition-opacity duration-500 ${i === active ? "opacity-100" : "opacity-0"}`}
+                />
+              ),
+            )}
+          </div>
+        </div>
+      </div>
+
+      <div className="relative mx-auto max-w-6xl px-5 pb-12 pt-6 md:pb-14 lg:pt-20">
         {/* Texto do slide: todos na mesma célula da grade (a altura não pula na troca), só o ativo aparece. */}
-        <div className="grid">
+        <div className="grid lg:min-h-[23rem]">
           {slides.map((s, i) => (
             <div
               key={i}
               aria-hidden={i !== active}
-              className={`col-start-1 row-start-1 max-w-2xl transition-opacity duration-300 ${i === active ? "opacity-100" : "invisible opacity-0"}`}
+              className={`col-start-1 row-start-1 max-w-xl transition-opacity duration-300 ${i === 0 ? "lg:max-w-2xl" : "lg:max-w-[min(36rem,calc(50vw-6rem))]"} ${i === active ? "opacity-100" : "invisible opacity-0"}`}
             >
-              <p className={`text-[2.3rem] font-bold leading-[1.05] tracking-[-0.03em] md:text-[3.4rem] ${i === 0 ? "hero-title" : ""}`}>
+              <p className={`text-[2.3rem] font-bold leading-[1.05] tracking-[-0.03em] md:text-[3.25rem] ${i === 0 ? "hero-title" : ""}`}>
                 {s.title}
               </p>
               <p
-                className={`mt-4 max-w-xl text-lg leading-relaxed text-white/75 ${i === 0 ? "hero-in" : ""}`}
+                className={`mt-4 text-lg leading-relaxed text-white/75 ${i === 0 ? "hero-in" : ""}`}
                 style={{ "--i": 1 } as React.CSSProperties}
               >
                 {s.text}
               </p>
               <ul
-                className={`mt-6 flex flex-col gap-2.5 text-[15px] text-white/90 sm:flex-row sm:flex-wrap sm:gap-x-7 ${i === 0 ? "hero-in" : ""}`}
+                className={`mt-6 flex flex-col gap-3 text-[15px] text-white/90 ${i === 0 ? "hero-in" : ""}`}
                 style={{ "--i": 2 } as React.CSSProperties}
               >
                 {s.points.map((p) => (
-                  <li key={p.label} className="flex items-center gap-2.5">
+                  <li key={p.label} className="flex items-center gap-3">
                     <span aria-hidden className="icon text-[22px]! text-celeste">
                       {p.icon}
                     </span>
