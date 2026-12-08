@@ -135,18 +135,17 @@ export function SiteFooter() {
         </div>
       </div>
 
-      {/* Crédito de quem fez o site (Zaion): faixa própria no fim, em selo com link para o site deles */}
+      {/* Crédito de quem fez o site (Zaion): faixa própria no fim, com link para o site deles */}
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-6xl justify-center px-5 py-5">
           <a
             href="https://zailink.com.br"
             target="_blank"
             rel="noopener"
-            className="group inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-5 py-2.5 text-sm text-white/75 transition-colors hover:border-laranja hover:text-white"
+            className="inline-flex items-center gap-2 text-sm text-white/75 transition-colors hover:text-white"
           >
             Site desenvolvido por
             <span className="text-base font-bold tracking-wide text-white">Zaion</span>
-            <span className="icon text-lg! text-laranja transition-transform group-hover:translate-x-0.5">arrow_forward</span>
           </a>
         </div>
       </div>
