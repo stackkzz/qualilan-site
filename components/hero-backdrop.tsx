@@ -27,7 +27,9 @@ export type BackdropSlide = {
 // Banner do topo da Home. Cada slide tem foto, título, texto e tópicos com ícone. Nos slides de marca o
 // produto nunca fica embaixo de texto: no computador o texto ocupa só a esquerda; no celular a foto vem antes.
 // A altura vem do conteúdo (título, texto, pontos, busca e "mais procurados").
-// Troca a cada 5 s, para com o mouse no banner e não troca sozinho para quem pede menos movimento.
+// Troca a cada 5 s. Não para com o mouse (o banner ocupa quase a tela toda e travaria); para só enquanto o foco
+// está num campo ou link do banner (digitando na busca, navegando pelo teclado), não nas bolinhas.
+// Não troca sozinho para quem pede menos movimento.
 export function HeroBackdrop({
   slides,
   search,
@@ -52,9 +54,7 @@ export function HeroBackdrop({
   return (
     <div
       className="relative"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocus={() => setPaused(true)}
+      onFocus={(e) => setPaused(!(e.target as HTMLElement).dataset.dot)}
       onBlur={() => setPaused(false)}
     >
       {/* Foto da cidade: fundo inteiro do banner. No celular (abaixo de md) fica em todos os slides, bem
@@ -206,6 +206,7 @@ export function HeroBackdrop({
                   <button
                     key={i}
                     type="button"
+                    data-dot
                     onClick={() => setActive(i)}
                     aria-label={`Mostrar banner ${i + 1}${s.brand ? `: ${s.brand.name}` : ""}`}
                     aria-current={i === active ? "true" : undefined}
