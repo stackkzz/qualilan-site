@@ -135,9 +135,10 @@ export function HeroBackdrop({
               >
                 {s.points.map((p) => (
                   <li key={p.label} className="flex items-center gap-3.5">
-                    {/* Neon: anel e traço do ícone finos (peso 200), quase brancos + brilho curto e forte (por fora e por dentro), fundo escuro limpo. */}
-                    <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-full border border-[#d6e6ff] bg-profundo/70 shadow-[0_0_2px_#fff,0_0_7px_#8fbaff,0_0_16px_#3d7bff,inset_0_0_7px_#3d7bff]">
-                      <span className="icon text-[20px]! font-extralight! text-[#eaf2ff] [filter:drop-shadow(0_0_1px_#fff)_drop-shadow(0_0_4px_#8fbaff)_drop-shadow(0_0_9px_#3d7bff)]">{p.icon}</span>
+                    {/* Selo nítido: círculo azul-escuro com luz no topo, aro celeste fino e ícone de traço fino sem
+                        desfoque (o brilho fica só num halo discreto do círculo). */}
+                    <span aria-hidden className="grid size-11 shrink-0 place-items-center rounded-full border-[1.5px] border-[#8fbaff] bg-[radial-gradient(circle_at_50%_25%,#1f4596,#0c1d4f_70%)] shadow-[0_0_12px_rgb(61_123_255/0.45),inset_0_1px_0_rgb(255_255_255/0.15)]">
+                      <span className="icon text-[24px]! font-extralight! text-[#b9d3ff]">{p.icon}</span>
                     </span>
                     <span>
                       {p.strong && <strong className="font-bold text-white">{p.strong} </strong>}
