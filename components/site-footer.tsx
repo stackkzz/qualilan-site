@@ -120,9 +120,18 @@ export function SiteFooter() {
 
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-6 text-xs text-white/65 sm:flex-row sm:justify-between">
-          <p>
-            © <CurrentYear /> Qualilan. CNPJ {site.cnpj}.
-          </p>
+          <div className="flex flex-col gap-1">
+            <p>
+              © <CurrentYear /> Qualilan. CNPJ {site.cnpj}.
+            </p>
+            {/* Crédito de quem fez o site (Zaion), com link para o site deles */}
+            <p>
+              Site feito por{" "}
+              <a href="https://zailink.com.br" target="_blank" rel="noopener" className="font-semibold text-white/80 hover:text-white">
+                Zaion
+              </a>
+            </p>
+          </div>
           <ul className="flex flex-wrap gap-x-5 gap-y-1">
             {legalPages.map((p) => (
               <li key={p.href}>

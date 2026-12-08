@@ -485,7 +485,7 @@ export default function Home() {
 // Banners do topo: foto + texto (o texto é HTML, ver HeroBackdrop). Cada marca mostra um produto real do mix:
 // a foto oficial (loja da Qualilan; a câmera Hikvision veio da arte enviada pela Qualilan) foi levada por IA
 // (Higgsfield, GPT Image) para o mesmo cenário noturno: produto grande à direita (a partir de ~60% da largura), cidade na largura toda.
-// Lightera: caixa do cabo GigaLan Green Cat.6. Hikvision: speed dome PTZ dupla lente. Ubiquiti: UniFi U6 Pro. TP-Link: TL-SG2428P.
+// Hikvision: speed dome PTZ dupla lente. Ubiquiti: linha UniFi (AP, câmera, gateway, switch e rack). TP-Link: Omada SG3428X-M2.
 const heroSlides = [
   {
     title: "Você procura soluções de alta performance, entrega rápida e suporte especializado?",
@@ -503,13 +503,6 @@ const heroSlides = [
       { icon: "map", label: "Presença nacional" },
       { icon: "handshake", label: "Parceiros nacionais e internacionais" },
     ],
-  },
-  {
-    src: "/hero/lightera-caixa-alinhado.jpg",
-    title: "Cabo de rede Cat.6 que respeita o planeta.",
-    text: "GigaLan Green, o cabo Cat.6 da Lightera (antiga Furukawa), e todo o cabeamento estruturado da marca. A Qualilan é distribuidor autorizado.",
-    points: [{ icon: "cable", label: "Cat.6 para redes gigabit" }, { icon: "eco", label: "Totalmente reciclável" }, { icon: "verified", label: "Distribuidor autorizado" }],
-    brand: getBrand("lightera")!,
   },
   {
     src: "/hero/hikvision-cena-alinhado.jpg",
