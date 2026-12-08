@@ -131,8 +131,8 @@ export function HeroBackdrop({
               >
                 {s.points.map((p) => (
                   <li key={p.label} className="flex items-center gap-3.5">
-                    <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-full border border-celeste/40 bg-celeste/10">
-                      <span className="icon text-[20px]! text-celeste">{p.icon}</span>
+                    <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-full border border-celeste/70 bg-gradient-to-br from-celeste/30 to-celeste/5 shadow-[0_0_18px_-2px_rgb(143_186_255/0.6)] ring-4 ring-celeste/10">
+                      <span className="icon text-[20px]! text-white [filter:drop-shadow(0_0_6px_#8fbaff)]">{p.icon}</span>
                     </span>
                     {p.label}
                   </li>
