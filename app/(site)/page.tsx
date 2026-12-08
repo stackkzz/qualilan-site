@@ -7,7 +7,7 @@ import Link from "next/link";
 import { BlogTeaser } from "@/components/blog-teaser";
 import { brandPageFor, getBrand } from "@/lib/brands";
 import { HeroBackdrop } from "@/components/hero-backdrop";
-import { getProducts, listedCategories } from "@/lib/catalog";
+import { listedCategories } from "@/lib/catalog";
 import { IconTile } from "@/components/icon-tile";
 import { NetworkMap } from "@/components/network-map";
 import { QuoteSteps } from "@/components/quote-steps";
@@ -76,69 +76,23 @@ function WhatsAppButton({
 export default function Home() {
   return (
     <main className="overflow-x-clip">
-      {/* Hero: foto de cidade com trilhas de luz e a camada azul pedida no manual da marca. */}
-      <section className="relative overflow-hidden bg-profundo text-white">
-        <HeroBackdrop slides={heroSlides} />
-        <div className="relative mx-auto max-w-6xl px-5 pb-28 pt-16 md:pb-36 md:pt-24">
-          <h1 className="hero-title max-w-2xl text-[2.5rem] font-bold leading-[1.05] tracking-[-0.03em] md:text-[4rem]">
-            Infraestrutura inteligente para a sua empresa.
-          </h1>
-          <p
-            style={{ "--i": 1 } as React.CSSProperties}
-            className="hero-in mt-6 max-w-xl text-lg leading-relaxed text-white/75"
-          >
-            Infraestrutura de rede, segurança eletrônica e conectividade das
-            marcas líderes, para empresas de todos os portes.
-          </p>
-
-          <form
-            id="hero-search"
-            action="/catalogo"
-            role="search"
-            style={{ "--i": 2 } as React.CSSProperties}
-            className="hero-in mt-10 max-w-xl"
-          >
-            <label htmlFor="q" className="sr-only">
-              Buscar no catálogo
-            </label>
-            <div className="flex items-center rounded-xl bg-white p-1.5 pl-4 text-marinho shadow-[0_24px_60px_-24px_rgba(0,0,26,0.7)] transition-shadow focus-within:ring-4 focus-within:ring-laranja/40">
-              <span className="icon text-marinho/40">search</span>
-              <input
-                id="q"
-                name="q"
-                type="search"
-                placeholder="Nome, marca ou código"
-                className="min-w-0 flex-1 bg-transparent px-2.5 py-3 text-base outline-none placeholder:text-marinho/40 sm:px-3"
-              />
-              {/* No celular o botão vira só a seta, para o texto de exemplo caber inteiro */}
-              <button
-                type="submit"
-                aria-label="Buscar"
-                className="grid place-items-center rounded-lg bg-profundo px-3.5 py-3 text-sm font-semibold text-white transition-colors hover:bg-royal sm:px-6"
-              >
-                <span className="icon text-xl! sm:hidden">arrow_forward</span>
-                <span className="hidden sm:inline">Buscar</span>
-              </button>
-            </div>
-          </form>
-
-          {/* Mais procurados em pílulas: área de toque confortável no celular */}
-          <div
-            style={{ "--i": 3 } as React.CSSProperties}
-            className="hero-in mt-5 flex flex-wrap items-center gap-2 text-sm text-white/60"
-          >
+      {/* Topo: banner em arte inteira (o texto vem na própria arte); a busca fica na barra fixa do cabeçalho. */}
+      <section className="relative bg-profundo text-white">
+        <h1 className="sr-only">Qualilan: infraestrutura de rede, segurança eletrônica e conectividade para empresas</h1>
+        <HeroBackdrop slides={heroSlides}>
+          <div className="flex min-w-0 flex-wrap items-center gap-2 text-sm text-white/75">
             <span className="mr-1">Mais procurados:</span>
             {categories.slice(0, 5).map((c) => (
               <Link
                 key={c.slug}
                 href={`/catalogo/${c.slug}`}
-                className="rounded-full border border-white/20 px-3 py-1.5 text-white/85 transition-colors hover:border-white/50 hover:text-white"
+                className="rounded-full border border-white/25 bg-marinho/40 px-3 py-1.5 text-white backdrop-blur-sm transition-colors hover:border-white/60"
               >
                 {c.name}
               </Link>
             ))}
           </div>
-        </div>
+        </HeroBackdrop>
       </section>
 
       <Wave top="text-profundo" bottom="bg-white" />
@@ -503,31 +457,27 @@ export default function Home() {
   );
 }
 
-// Fotos de fundo do topo: cidade à noite (do site atual da Qualilan) e uma foto no mesmo estilo para cada marca
-// pedida (Lightera, Hikvision, Ubiquiti, TP-Link).
-// shortcut: as 4 de marca são do Unsplash (licença livre, sem crédito obrigatório), só para a demonstração;
+// Banners do topo (arte inteira, 2400×1000). Hikvision já é arte da Qualilan; cidade à noite e as outras 3 marcas
+// ainda são fotos sem texto, esperando as artes.
+// shortcut: Lightera, Ubiquiti e TP-Link são do Unsplash (licença livre, sem crédito obrigatório), só para a demonstração;
 // trocar por fotos próprias ou licenciadas pela Qualilan antes do domínio oficial.
 const heroSlides = [
   { src: cityNight },
   { src: "/hero/lightera.jpg", brand: getBrand("lightera")! },
-  { src: "/hero/hikvision-camera.jpg", brand: getBrand("hikvision")! },
+  { src: "/hero/hikvision-banner.jpg", alt: "Hikvision: CFTV de alta performance", brand: getBrand("hikvision")! },
   { src: "/hero/ubiquiti.jpg", brand: getBrand("ubiquiti")! },
   { src: "/hero/tp-link.jpg", brand: getBrand("tp-link")! },
 ];
 
-// Só categorias com produto; o título usa a contagem real do catálogo (arredondada para baixo).
+// Só categorias com produto. O número do título é o do mix total da Qualilan (o catálogo do site mostra uma parte).
 async function CategoriesSection() {
-  const [list, products] = await Promise.all([
-    listedCategories(),
-    getProducts(),
-  ]);
-  const total = Math.floor(products.length / 10) * 10;
+  const list = await listedCategories();
   return (
     <section className="border-t border-profundo/10 bg-white py-24 md:py-32">
       <div className="mx-auto max-w-6xl px-5">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <SectionHeading
-            title={`Mais de ${total} produtos para o seu projeto`}
+            title="Mais de 3.000 produtos para o seu projeto"
             text="Do cabo ao switch, da fibra à câmera. Monte sua lista e receba o orçamento pelo WhatsApp ou por e-mail."
           />
           <Link

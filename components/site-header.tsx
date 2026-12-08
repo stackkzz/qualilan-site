@@ -26,7 +26,7 @@ export function SiteHeader() {
           </HomeLink>
 
           <nav aria-label="Principal" className="hidden md:block">
-            <ul className="flex gap-7 whitespace-nowrap text-[15px] font-medium text-marinho/70">
+            <ul className="flex gap-5 whitespace-nowrap text-[15px] font-medium text-profundo xl:gap-7">
               {nav.map((item) => (
                 <li key={item.href}>
                   <Suspense fallback={<Link href={item.href} className="py-2">{item.label}</Link>}>
@@ -37,7 +37,7 @@ export function SiteHeader() {
             </ul>
           </nav>
 
-          <form action="/catalogo" role="search" className="header-search ml-auto hidden xl:block">
+          <form action="/catalogo" role="search" className="header-search ml-auto hidden lg:block">
             <label htmlFor="header-q" className="sr-only">
               Buscar no catálogo
             </label>
@@ -47,13 +47,13 @@ export function SiteHeader() {
                 id="header-q"
                 name="q"
                 type="search"
-                placeholder="Buscar produto ou código"
-                className="w-52 bg-transparent px-2 py-2 text-sm outline-none placeholder:text-marinho/40 focus:w-64 motion-safe:transition-[width]"
+                placeholder="Produto ou código"
+                className="w-40 bg-transparent px-2 py-2 text-sm text-profundo outline-none placeholder:text-marinho/55 focus:w-56 motion-safe:transition-[width] xl:w-52 xl:focus:w-64"
               />
             </div>
           </form>
 
-          <div className="ml-auto flex items-center gap-2 xl:ml-0">
+          <div className="ml-auto flex items-center gap-2 lg:ml-0">
             {/* Lupa no celular e tablet: leva à busca do catálogo */}
             <Suspense>
               <MobileSearchButton className="size-11 place-items-center rounded-md border border-profundo/10 text-profundo transition-colors hover:border-profundo/30 hover:bg-offwhite" />

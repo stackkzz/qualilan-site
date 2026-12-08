@@ -195,8 +195,8 @@ export function NavLink({ href, label, mobile }: { href: string; label: string; 
     <Link
       href={href}
       aria-current={active ? "page" : undefined}
-      className={`relative py-2 transition-colors after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:origin-center after:rounded-full after:bg-laranja after:transition-transform after:duration-300 hover:text-profundo hover:after:scale-x-100 ${
-        active ? "text-profundo after:scale-x-100" : "after:scale-x-0"
+      className={`relative py-2 transition-colors after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:origin-center after:rounded-full after:bg-laranja after:transition-transform after:duration-300 hover:text-royal hover:after:scale-x-100 ${
+        active ? "text-royal after:scale-x-100" : "after:scale-x-0"
       }`}
     >
       {label}
@@ -204,19 +204,10 @@ export function NavLink({ href, label, mobile }: { href: string; label: string; 
   );
 }
 
-// Lupa do celular: na Home, some enquanto a busca grande do topo está na tela (evita duas buscas juntas).
+// Lupa do celular e do tablet: leva à busca do catálogo (no computador a busca fica aberta no cabeçalho).
 export function MobileSearchButton({ className }: { className: string }) {
-  const pathname = usePathname();
-  const [hidden, setHidden] = useState(false);
-  useEffect(() => {
-    const hero = pathname === "/" ? document.getElementById("hero-search") : null;
-    if (!hero) return;
-    const io = new IntersectionObserver(([e]) => setHidden(e.isIntersecting));
-    io.observe(hero);
-    return () => io.disconnect();
-  }, [pathname]);
   return (
-    <Link href="/catalogo#busca" aria-label="Buscar no catálogo" className={`${className} ${hidden && pathname === "/" ? "hidden" : "grid"} xl:hidden`}>
+    <Link href="/catalogo#busca" aria-label="Buscar no catálogo" className={`${className} grid lg:hidden`}>
       <span aria-hidden className="icon">
         search
       </span>
