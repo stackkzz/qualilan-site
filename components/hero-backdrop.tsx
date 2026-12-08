@@ -8,7 +8,7 @@ export type BackdropSlide = {
   src: StaticImageData | string;
   title: string;
   text: string;
-  // 3 pontos curtos com ícone (nome do Material Symbols, precisa estar na lista de app/layout.tsx).
+  // Pontos curtos com ícone (3 ou 4) (nome do Material Symbols, precisa estar na lista de app/layout.tsx).
   // strong: nome em negrito antes do texto (ex.: tecnologia da marca)
   points: { icon: string; label: string; strong?: string }[];
   brand?: {
@@ -20,7 +20,7 @@ export type BackdropSlide = {
   };
 };
 
-// Banner do topo da Home. Cada slide tem foto, título, texto e 3 tópicos com ícone. Nos slides de marca o
+// Banner do topo da Home. Cada slide tem foto, título, texto e tópicos com ícone. Nos slides de marca o
 // produto nunca fica embaixo de texto: no computador o texto ocupa só a esquerda; no celular a foto vem antes.
 // A altura vem do conteúdo (título, texto, pontos, busca e "mais procurados").
 // Troca a cada 5 s, para com o mouse no banner e não troca sozinho para quem pede menos movimento.

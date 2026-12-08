@@ -500,7 +500,12 @@ const heroSlides = [
     src: cityNight,
     title: "Infraestrutura inteligente para a sua empresa.",
     text: "Infraestrutura de rede, segurança eletrônica e conectividade das marcas líderes, para empresas de todos os portes.",
-    points: [{ icon: "workspace_premium", label: "25 anos de experiência" }, { icon: "local_shipping", label: "Pronta entrega" }, { icon: "support_agent", label: "Atendimento consultivo" }],
+    points: [
+      { icon: "workspace_premium", label: "25 anos de mercado" },
+      { icon: "military_tech", label: "Top 5 distribuidor" },
+      { icon: "map", label: "Presença nacional" },
+      { icon: "handshake", label: "Parceiros nacionais e internacionais" },
+    ],
   },
   {
     src: "/hero/lightera-caixa-alinhado.jpg",
@@ -521,7 +526,7 @@ const heroSlides = [
     brand: getBrand("hikvision")!,
   },
   {
-    src: "/hero/ubiquiti-cena-alinhado.jpg",
+    src: "/hero/ubiquiti-linha-alinhado.jpg",
     title: "Wi-Fi corporativo que cobre o prédio inteiro.",
     text: "Access points UniFi Wi-Fi 6, switches e rádios Ubiquiti para empresas e provedores.",
     points: [{ icon: "wifi", label: "Wi-Fi 6 de alta densidade" }, { icon: "hub", label: "Gestão central UniFi" }, { icon: "cell_tower", label: "Rádios airMAX para provedores" }],
@@ -529,7 +534,7 @@ const heroSlides = [
   },
   {
     src: "/hero/tp-link-sg3428x-grande.jpg",
-    title: "Switches para redes que não param.",
+    title: "Evolução completa em switching.",
     text: "Switches gerenciáveis, roteadores e soluções Omada TP-Link para redes empresariais.",
     points: [{ icon: "bolt", label: "PoE+ para câmeras e APs" }, { icon: "cloud", label: "Gestão Omada na nuvem" }, { icon: "settings_ethernet", label: "Uplink SFP para fibra" }],
     brand: getBrand("tp-link")!,

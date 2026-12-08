@@ -12,7 +12,7 @@ const icons = [
   "mail", "map", "menu", "play_circle", "playlist_add", "print", "remove", "request_quote", "savings", "schedule", "school", "search",
   "settings_ethernet", "shopping_cart", "star", "support_agent", "swap_vert", "sync_alt", "title", "upload", "verified", "videocam", "view_stream",
   "visibility", "visibility_off", "cell_tower", "cloud", "key", "receipt_long", "list_alt", "expand_more", "playlist_add_check", "warehouse", "wifi", "workspace_premium",
-  "nightlight", "person_search", "campaign",
+  "nightlight", "person_search", "campaign", "military_tech", "handshake",
 ].sort().join(","); // a API exige nomes em ordem alfabética
 
 export const metadata: Metadata = {
