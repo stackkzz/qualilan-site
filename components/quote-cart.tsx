@@ -363,7 +363,7 @@ export function QuoteCartButton() {
 // Botão flutuante do WhatsApp. Com itens na lista, abre a lista (onde fica o envio); vazio, abre a conversa direto.
 function FloatingQuoteButton() {
   const { count, open } = useQuote();
-  // Os anéis param só enquanto a seção marcada com data-wa-calm (chamada final da Home, onde o botão
+  // Os anéis param só enquanto a seção marcada com data-wa-calm (banner do topo da Home, onde o botão
   // "Solicitar orçamento" já tem o fio verde) está no meio da tela; no resto do site continuam.
   const [calm, setCalm] = useState(false);
   useEffect(() => {

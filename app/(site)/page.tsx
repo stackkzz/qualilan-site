@@ -73,7 +73,7 @@ function WhatsAppButton({
   );
 }
 
-// Chamada de orçamento (fim da página e 1º banner): WhatsApp com o fio verde e o link do catálogo.
+// Chamada de orçamento do 1º banner: WhatsApp com o fio verde e o link do catálogo.
 function QuoteActions() {
   return (
     <>
@@ -91,7 +91,7 @@ function QuoteActions() {
   );
 }
 
-// Símbolo Q limpo (o manual proíbe brilho e sombra no logo), com anéis de sinal ao redor.
+// Arte do 1º banner. Símbolo Q limpo (o manual proíbe brilho e sombra no logo), com anéis de sinal ao redor.
 // Disco sólido atrás do símbolo: os fios passam por baixo e nunca cruzam o logo.
 function QSignal({ className = "" }: { className?: string }) {
   return (
@@ -119,7 +119,7 @@ export default function Home() {
   return (
     <main className="overflow-x-clip">
       {/* Topo: banner com foto, texto e tópicos por slide, a busca e os mais procurados logo abaixo. */}
-      <section className="relative bg-profundo text-white">
+      <section data-wa-calm className="relative bg-profundo text-white">
         <h1 className="sr-only">Qualilan: infraestrutura de rede, segurança eletrônica e conectividade para empresas</h1>
         <HeroBackdrop
           slides={heroSlides}
@@ -476,27 +476,6 @@ export default function Home() {
       <TestimonialsMarquee />
 
       <BlogTeaser />
-
-      {/* Chamada final: fundo de grade sem fios (pedido da Qualilan); o destaque é o fio verde em volta do WhatsApp */}
-      <section data-wa-calm className="relative isolate overflow-hidden bg-profundo py-20 text-white md:py-28">
-        <div aria-hidden className="tech-grid absolute inset-0 -z-10" />
-        <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 md:grid-cols-[1.2fr_0.8fr]">
-          <div className="reveal-title max-w-xl">
-            <h2 className="text-3xl font-bold tracking-[-0.02em] md:text-[2.75rem] md:leading-[1.1]">
-              Você procura soluções de alta performance, entrega rápida e
-              suporte especializado?
-            </h2>
-            <p className="mt-5 text-[17px] leading-relaxed text-white/70">
-              Nossa equipe analisa a sua necessidade e envia uma cotação
-              personalizada.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <QuoteActions />
-            </div>
-          </div>
-          <QSignal className="mx-auto hidden max-w-[22rem] md:block" />
-        </div>
-      </section>
     </main>
   );
 }
@@ -509,8 +488,8 @@ const heroSlides = [
   {
     title: "Você procura soluções de alta performance, entrega rápida e suporte especializado?",
     text: "Nossa equipe analisa a sua necessidade e envia uma cotação personalizada.",
-    actions: <QuoteActions />,
-    art: <QSignal />,
+    actions: <QuoteActions key="cta" />,
+    art: <QSignal key="art" />,
   },
   {
     src: cityNight,
