@@ -513,7 +513,11 @@ const heroSlides = [
     src: "/hero/hikvision-cena-alinhado.jpg",
     title: "CFTV de alta performance.",
     text: "Câmeras IP, speed domes PTZ e gravadores Hikvision para monitorar do comércio à indústria.",
-    points: [{ icon: "face", label: "Captura de faces" }, { icon: "directions_car", label: "Detecção de veículos" }, { icon: "my_location", label: "Rastreamento inteligente" }],
+    points: [
+      { icon: "nightlight", strong: "DarkFighter", label: "máxima nitidez em ambientes críticos" },
+      { icon: "person_search", strong: "AcuSense", label: "detecção de pessoas e veículos" },
+      { icon: "campaign", strong: "Live-Guard", label: "dissuasão ativa com luz e áudio" },
+    ],
     brand: getBrand("hikvision")!,
   },
   {
