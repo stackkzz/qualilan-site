@@ -524,7 +524,7 @@ const heroSlides = [
     brand: getBrand("ubiquiti")!,
   },
   {
-    src: "/hero/tp-link-omada.jpg",
+    src: "/hero/tp-link-sg3428x.jpg",
     title: "Switches para redes que não param.",
     text: "Switches gerenciáveis, roteadores e soluções Omada TP-Link para redes empresariais.",
     points: [{ icon: "bolt", label: "PoE+ para câmeras e APs" }, { icon: "cloud", label: "Gestão Omada na nuvem" }, { icon: "settings_ethernet", label: "Uplink SFP para fibra" }],
