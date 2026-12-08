@@ -89,7 +89,9 @@ export function HeroBackdrop({
           <div className="absolute inset-0 bg-profundo/40" />
           <div className="absolute inset-0 bg-gradient-to-r from-profundo via-profundo/80 to-profundo/20 md:via-profundo/65 md:to-transparent" />
         </div>
-        {/* Computador, todos os slides: escurece só o lado do texto; some antes de chegar no produto (60% da foto). */}
+        {/* Computador, todos os slides: desfoca e escurece só o lado do texto (a cidade vira bokeh e o texto fica
+            legível); os dois somem antes da metade da tela, onde começa o produto. */}
+        <div className="absolute inset-0 hidden backdrop-blur-md [mask-image:linear-gradient(to_right,black_30%,transparent_50%)] xl:block" />
         <div className="absolute inset-0 hidden bg-gradient-to-r from-profundo/90 via-profundo/55 via-30% to-transparent to-50% xl:block" />
         {/* Degradê na base: o banner se funde no azul da onda, sem linha reta. */}
         <div className="absolute inset-x-0 bottom-0 h-[16%] bg-gradient-to-b from-transparent to-profundo" />
