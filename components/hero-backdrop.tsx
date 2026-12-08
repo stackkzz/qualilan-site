@@ -51,8 +51,8 @@ export function HeroBackdrop({
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
     >
-      {/* Foto da cidade (1º slide): fundo inteiro do banner, em qualquer tela. */}
-      <div aria-hidden className="absolute inset-0 overflow-hidden">
+      {/* Foto da cidade (1º slide): fundo inteiro do banner. No celular (abaixo de md) não há fotos, só o azul. */}
+      <div aria-hidden className="absolute inset-0 hidden overflow-hidden md:block">
         <Image
           src={slides[0].src}
           alt=""
@@ -67,8 +67,8 @@ export function HeroBackdrop({
 
       {/* Fotos das marcas (2400×1030, produto entre 60% e 95% da largura, cenário na largura toda).
           Computador (xl+): fundo inteiro, ancorado à direita, e o texto fica à esquerda do produto.
-          Celular e tablet: bloco acima do texto, também ancorado à direita, com o produto inteiro. */}
-      <div aria-hidden className="pointer-events-none relative h-72 overflow-hidden sm:h-80 md:h-[26rem] xl:absolute xl:inset-0 xl:h-auto">
+          Tablet: bloco acima do texto, também ancorado à direita, com o produto inteiro. Celular: escondidas. */}
+      <div aria-hidden className="pointer-events-none relative hidden h-[26rem] overflow-hidden md:block xl:absolute xl:inset-0 xl:h-auto">
         {slides.map((s, i) =>
           i === 0 ? null : (
             <Image
@@ -98,14 +98,15 @@ export function HeroBackdrop({
         <div className="absolute inset-x-0 bottom-0 h-[16%] bg-gradient-to-b from-transparent to-profundo" />
       </div>
 
-      {/* Símbolo da Qualilan no canto, como nas artes da marca (em cima: embaixo fica o botão do WhatsApp). */}
+      {/* Símbolo da Qualilan no canto, como nas artes da marca (em cima: embaixo fica o botão do WhatsApp).
+          Some no celular: sem foto, ele cairia em cima do título. */}
       <Image
         src="/brand/q-branco.png"
         alt=""
         aria-hidden
         width={64}
         height={64}
-        className="pointer-events-none absolute right-5 top-5 h-auto w-8 opacity-90 md:w-10"
+        className="pointer-events-none absolute right-5 top-5 hidden h-auto w-10 opacity-90 md:block"
       />
 
       <div className="relative mx-auto max-w-6xl px-5 pb-14 pt-6 md:pb-16 xl:pt-20">
