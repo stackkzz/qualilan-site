@@ -523,8 +523,8 @@ const heroSlides = [
   {
     src: "/hero/ubiquiti-linha-alinhado.jpg",
     title: "Wi-Fi corporativo que cobre o prédio inteiro.",
-    text: "Access points UniFi Wi-Fi 6, switches e rádios Ubiquiti para empresas e provedores.",
-    points: [{ icon: "wifi", label: "Wi-Fi 6 de alta densidade" }, { icon: "hub", label: "Gestão central UniFi" }, { icon: "cell_tower", label: "Rádios airMAX para provedores" }],
+    text: "Access points UniFi Wi-Fi 7, switches e rádios Ubiquiti para empresas e provedores.",
+    points: [{ icon: "wifi", label: "Wi-Fi 7 de alta densidade" }, { icon: "hub", label: "Gestão central UniFi" }, { icon: "cell_tower", label: "Rádios airMAX para provedores" }],
     brand: getBrand("ubiquiti")!,
   },
   {
