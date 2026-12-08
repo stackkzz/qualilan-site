@@ -133,8 +133,9 @@ export function HeroBackdrop({
               >
                 {s.points.map((p) => (
                   <li key={p.label} className="flex items-center gap-3.5">
-                    <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-full border border-celeste/70 bg-gradient-to-br from-celeste/30 to-celeste/5 shadow-[0_0_18px_-2px_rgb(143_186_255/0.6)] ring-4 ring-celeste/10">
-                      <span className="icon text-[20px]! text-celeste [filter:drop-shadow(0_0_6px_#8fbaff)]">{p.icon}</span>
+                    {/* Neon: anel fino quase branco + brilho curto e forte (por fora e por dentro), fundo escuro limpo. */}
+                    <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-full border-[1.5px] border-[#d6e6ff] bg-profundo/70 shadow-[0_0_2px_#fff,0_0_7px_#8fbaff,0_0_16px_#3d7bff,inset_0_0_7px_#3d7bff]">
+                      <span className="icon text-[20px]! text-[#eaf2ff] [filter:drop-shadow(0_0_1px_#fff)_drop-shadow(0_0_4px_#8fbaff)_drop-shadow(0_0_9px_#3d7bff)]">{p.icon}</span>
                     </span>
                     <span>
                       {p.strong && <strong className="font-bold text-white">{p.strong} </strong>}
