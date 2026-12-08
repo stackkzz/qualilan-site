@@ -27,7 +27,7 @@ export type BackdropSlide = {
 // Banner do topo da Home. Cada slide tem foto, título, texto e tópicos com ícone. Nos slides de marca o
 // produto nunca fica embaixo de texto: no computador o texto ocupa só a esquerda; no celular a foto vem antes.
 // A altura vem do conteúdo (título, texto, pontos, busca e "mais procurados").
-// Troca a cada 5 s. Não para com o mouse (o banner ocupa quase a tela toda e travaria); para só enquanto o foco
+// Troca a cada 7 s. Não para com o mouse (o banner ocupa quase a tela toda e travaria); para só enquanto o foco
 // está num campo ou link do banner (digitando na busca, navegando pelo teclado), não nas bolinhas.
 // Não troca sozinho para quem pede menos movimento.
 export function HeroBackdrop({
@@ -44,7 +44,7 @@ export function HeroBackdrop({
 
   useEffect(() => {
     if (paused || slides.length < 2 || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const t = window.setTimeout(() => setActive((a) => (a + 1) % slides.length), 5000);
+    const t = window.setTimeout(() => setActive((a) => (a + 1) % slides.length), 7000);
     return () => window.clearTimeout(t);
   }, [active, paused, slides.length]);
 
