@@ -505,7 +505,7 @@ const heroSlides = [
     ],
   },
   {
-    src: "/hero/hikvision-cena-alinhado.jpg",
+    src: "/hero/hikvision-cena-menor.jpg",
     title: "CFTV de alta performance.",
     text: "Câmeras IP, speed domes PTZ e gravadores Hikvision para monitorar do comércio à indústria.",
     points: [

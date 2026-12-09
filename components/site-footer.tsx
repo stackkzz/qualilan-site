@@ -135,7 +135,7 @@ export function SiteFooter() {
         </div>
       </div>
 
-      {/* Crédito de quem fez o site (Zaion): faixa própria no fim, com link para o site deles */}
+      {/* Crédito de quem fez o site (Zailink Softwares): faixa própria no fim, com link para o site deles */}
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-6xl justify-center px-5 py-5">
           <a
@@ -145,7 +145,7 @@ export function SiteFooter() {
             className="inline-flex items-center gap-2 text-sm text-white/75 transition-colors hover:text-white"
           >
             Site desenvolvido por
-            <span className="text-base font-bold tracking-wide text-white">Zaion</span>
+            <span className="text-base font-bold tracking-wide text-white">Zailink Softwares</span>
           </a>
         </div>
       </div>
